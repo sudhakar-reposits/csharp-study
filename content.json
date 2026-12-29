@@ -1,5 +1,5 @@
 {
- "pack": "2026-12-29T22:01:07",
+ "pack": "2026-12-29T22:13:46",
  "title": "C# Study",
  "units": [
   {
@@ -225,6 +225,87 @@
      "u": "https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/",
      "s": "freeCodeCamp"
     }
+   ],
+   "iv": [
+    {
+     "id": "w0d1i1",
+     "q": "<code>decimal</code> aur <code>double</code> me farq batao. Paise ke liye kaunsa aur kyun?",
+     "a": "<code>decimal</code> exact hota hai, isliye paise ke liye wahi (literal ke aage <code>m</code>, jaise <code>499.99m</code>). <code>double</code> tez hai par chhoti rounding galti karta hai, wo science / maths ke liye theek hai."
+    },
+    {
+     "id": "w0d1i2",
+     "q": "<code>int.Parse</code> aur <code>int.TryParse</code> me farq? Kab kaunsa use karoge?",
+     "a": "<code>Parse</code> galat text pe FormatException deta hai. <code>TryParse</code> bool lautata hai aur number <code>out</code> me deta hai, crash nahi karta. User ya file ka input ho to hamesha <code>TryParse</code>."
+    },
+    {
+     "id": "w0d1i3",
+     "q": "Switch expression kya hai? Purane switch statement se kaise alag hai?",
+     "a": "Switch expression ek <b>value lautata hai</b>: <code>x switch { &lt; 5 =&gt; \"low\", _ =&gt; \"high\" }</code>. Isme <code>case</code> / <code>break</code> nahi hote, arms <code>=&gt;</code> se bante hain, <code>_</code> default hai, aur patterns (<code>&lt; 18</code>, <code>and</code>, tuple) seedhe likh sakte hain. Statement sirf kaam karta hai, value nahi lautata."
+    },
+    {
+     "id": "w0d1i4",
+     "q": "Pattern matching kya hai? Teen tarah ke pattern batao.",
+     "a": "Value ko shape ya shart se check karna. Relational: <code>&lt; 18</code>. Logical: <code>&gt;= 18 and &lt; 60</code>, <code>not null</code>. Tuple: <code>(\"Pune\", &lt;= 5)</code>. Type: <code>Circle c</code>. Property: <code>{ Radius: &gt; 10 }</code>."
+    },
+    {
+     "id": "w0d1i5",
+     "q": "<code>var</code> kya hai? Kya ye dynamic typing hai?",
+     "a": "Nahi. <code>var</code> me type compiler build ke waqt hi tay kar deta hai (<code>var age = 30;</code> matlab int). Baad me us variable me doosri type nahi rakh sakte. Bas type likhne ki mehnat bachti hai."
+    },
+    {
+     "id": "w0d1i6",
+     "q": "Top-level statements kya hain?",
+     "a": "<code>Program.cs</code> me bina <code>class Program</code> aur <code>Main</code> ke seedha code likhna. Compiler peeche se <code>Main</code> bana deta hai. Ek project me sirf ek file me ho sakta hai, aur type declarations (class / record) us code ke neeche likhte hain."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w0d1f1",
+     "q": "Decimal literal ke aage kaunsa akshar lagta hai?",
+     "code": "decimal price = 499.99____;",
+     "ans": [
+      "m",
+      "M"
+     ],
+     "why": "<code>m</code> (money) se compiler ise decimal maanta hai. Bina <code>m</code> ke ye double hota aur error aata."
+    },
+    {
+     "id": "w0d1f2",
+     "q": "Safe tareeke se text ko int banao.",
+     "code": "if (int.____(text, out int age))\n    Console.WriteLine(age + 1);",
+     "ans": [
+      "TryParse"
+     ],
+     "why": "<code>TryParse</code> bool deta hai, number <code>out</code> me. Galat input pe crash nahi."
+    },
+    {
+     "id": "w0d1f3",
+     "q": "Switch expression me \"baaki sab\" ke liye kya likhte hain?",
+     "code": "string g = age switch\n{\n    < 18 => \"Bachcha\",\n    ____ => \"Bada\"\n};",
+     "ans": [
+      "_"
+     ],
+     "why": "<code>_</code> = discard pattern, yaani baaki sab. Na likho to warning CS8509."
+    },
+    {
+     "id": "w0d1f4",
+     "q": "Comma ke saath 2 decimal wala format code?",
+     "code": "Console.WriteLine($\"{amt:____}\");   // 1,499.50",
+     "ans": [
+      "N2",
+      "n2"
+     ],
+     "why": "<code>N2</code> = number, comma ke saath, 2 decimal. <code>F2</code> me comma nahi aata."
+    },
+    {
+     "id": "w0d1f5",
+     "q": "Ek line ka (expression-bodied) method banao.",
+     "code": "static int Sq(int x) ____ x * x;",
+     "ans": [
+      "=>"
+     ],
+     "why": "<code>=&gt;</code> ke baad wali value hi return hoti hai. <code>{ return ...; }</code> nahi likhna."
+    }
    ]
   },
   {
@@ -436,6 +517,71 @@
      "u": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/with-expression",
      "s": "Microsoft Learn"
     }
+   ],
+   "iv": [
+    {
+     "id": "w0d2i1",
+     "q": "record aur class me farq batao.",
+     "a": "Dono reference type hain. Record <b>data</b> ke liye hai: <code>==</code> values compare karta hai, <code>ToString</code> saari properties dikhata hai, <code>with</code> se copy banti hai, Deconstruct free milta hai. Class ka <code>==</code> dekhta hai ki same object hai ya nahi. Class behaviour / identity wali cheezon ke liye."
+    },
+    {
+     "id": "w0d2i2",
+     "q": "Value type aur reference type me farq? Example do.",
+     "a": "Value type (<code>int</code>, <code>struct</code>) me variable khud value rakhta hai, assign karne pe <b>copy</b> banti hai. Reference type (<code>class</code>, <code>record</code>, <code>string</code>) me variable object ka address rakhta hai, assign karne pe dono same object ko dekhte hain."
+    },
+    {
+     "id": "w0d2i3",
+     "q": "<code>init</code> aur <code>set</code> me farq? <code>required</code> kya karta hai?",
+     "a": "<code>set</code> se property kabhi bhi badal sakti hai. <code>init</code> se sirf object banate waqt. <code>required</code> kehta hai ki banate waqt ye property deni hi padegi, warna build error CS9035."
+    },
+    {
+     "id": "w0d2i4",
+     "q": "<code>with</code> expression kya karta hai?",
+     "a": "Record ki <b>nayi copy</b> banata hai jisme sirf batayi hui properties alag hoti hain: <code>var b = a with { Age = 31 };</code>. Original nahi badalta. Immutable data badalne ka yahi tareeka hai."
+    },
+    {
+     "id": "w0d2i5",
+     "q": "Record kab use karoge, kab nahi?",
+     "a": "Jab cheez sirf data hai aur values se pehchani jaati hai: DTO, API request / response, settings, money. Jab cheez ki apni pehchan aur behaviour ho (service, database entity jo badalti rehti hai) tab class."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w0d2f1",
+     "q": "Record ki copy bana ke sirf Age badlo.",
+     "code": "var b = a ____ { Age = 31 };",
+     "ans": [
+      "with"
+     ],
+     "why": "<code>with</code> nayi copy banata hai. <code>a</code> waise ka waisa rehta hai."
+    },
+    {
+     "id": "w0d2f2",
+     "q": "Property sirf banate waqt set ho, baad me nahi.",
+     "code": "public int Id { get; ____; }",
+     "ans": [
+      "init"
+     ],
+     "why": "<code>init</code> = sirf object initializer / constructor me set."
+    },
+    {
+     "id": "w0d2f3",
+     "q": "Banate waqt ye property dena zaroori ho.",
+     "code": "public ____ string Name { get; init; }",
+     "ans": [
+      "required"
+     ],
+     "why": "<code>required</code> na dene pe build error CS9035."
+    },
+    {
+     "id": "w0d2f4",
+     "q": "Aisi type banao jiska == values compare kare.",
+     "code": "____ Person(string Name, int Age);",
+     "ans": [
+      "record"
+     ],
+     "why": "Positional record: properties, <code>==</code>, <code>ToString</code>, <code>with</code>, Deconstruct sab free."
+    }
    ]
   },
   {
@@ -644,6 +790,80 @@
      "t": "LINQ: introduction",
      "u": "https://learn.microsoft.com/dotnet/csharp/linq/get-started/introduction-to-linq-queries",
      "s": "Microsoft Learn"
+    }
+   ],
+   "iv": [
+    {
+     "id": "w0d3i1",
+     "q": "List, Dictionary aur HashSet kab-kab use karoge?",
+     "a": "List: order chahiye, index se lena hai, duplicate chalenge. Dictionary: key se turant value chahiye (phone book). HashSet: sirf unique items aur tez \"ye hai ya nahi\" check."
+    },
+    {
+     "id": "w0d3i2",
+     "q": "Dictionary me aisi key padhi jo hai hi nahi. Kya hoga? Safe tareeka kya hai?",
+     "a": "<code>dict[key]</code> KeyNotFoundException deta hai. Safe: <code>TryGetValue(key, out var v)</code> jo bool deta hai, ya <code>GetValueOrDefault(key)</code> jo na milne pe default (0 / null) deta hai."
+    },
+    {
+     "id": "w0d3i3",
+     "q": "Stack aur Queue me farq? Ek-ek asli example do.",
+     "a": "Stack: last in, first out. Example Undo, browser ka Back. Methods <code>Push</code>, <code>Pop</code>, <code>Peek</code>. Queue: first in, first out. Example print jobs, ticket ki line. Methods <code>Enqueue</code>, <code>Dequeue</code>."
+    },
+    {
+     "id": "w0d3i4",
+     "q": "LINQ me <code>Where</code> aur <code>Select</code> me farq?",
+     "a": "<code>Where</code> filter karta hai: shart poori karne wale items rakhta hai, items kam ho sakte hain. <code>Select</code> har item ko nayi shape me badalta hai, count same rehta hai."
+    },
+    {
+     "id": "w0d3i5",
+     "q": "<code>First</code>, <code>FirstOrDefault</code> aur <code>Any</code> me farq?",
+     "a": "<code>First</code> pehla match deta hai, na mile to InvalidOperationException. <code>FirstOrDefault</code> na mile to default (null / 0). <code>Any</code> sirf bool deta hai: koi ek bhi match hai ya nahi."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w0d3f1",
+     "q": "Dictionary se safe tareeke se value padho.",
+     "code": "if (phone.____(\"Kiran\", out var num))\n    Console.WriteLine(num);",
+     "ans": [
+      "TryGetValue"
+     ],
+     "why": "Mila to true aur value <code>num</code> me. Nahi mila to false, crash nahi."
+    },
+    {
+     "id": "w0d3f2",
+     "q": "Word count: key na ho to 0 mile.",
+     "code": "counts[w] = counts.____(w) + 1;",
+     "ans": [
+      "GetValueOrDefault"
+     ],
+     "why": "Key nahi hai to int ka default 0 milta hai, isliye <code>+ 1</code> seedha chal jaata hai."
+    },
+    {
+     "id": "w0d3f3",
+     "q": "List ka aakhri item lo.",
+     "code": "var last = items[____];",
+     "ans": [
+      "^1"
+     ],
+     "why": "<code>^1</code> = end se pehla, yaani aakhri. <code>^2</code> = aakhri se doosra."
+    },
+    {
+     "id": "w0d3f4",
+     "q": "Stack ke upar ek item rakho.",
+     "code": "stack.____(5);",
+     "ans": [
+      "Push"
+     ],
+     "why": "<code>Push</code> rakhta hai, <code>Pop</code> nikaalta hai, <code>Peek</code> sirf dekhta hai."
+    },
+    {
+     "id": "w0d3f5",
+     "q": "6 se bade numbers filter karo.",
+     "code": "var big = nums.____(n => n > 6);",
+     "ans": [
+      "Where"
+     ],
+     "why": "<code>Where</code> = filter. Shart true wale items hi aate hain."
     }
    ]
   },
@@ -862,6 +1082,94 @@
      "t": "Deferred execution",
      "u": "https://learn.microsoft.com/dotnet/standard/linq/deferred-execution-lazy-evaluation",
      "s": "Microsoft Learn"
+    }
+   ],
+   "iv": [
+    {
+     "id": "w0d4i1",
+     "q": "Deferred execution kya hai? Isse kya dikkat ho sakti hai?",
+     "a": "LINQ query likhne pe nahi chalti. Tab chalti hai jab result maango (<code>foreach</code>, <code>Count()</code>, <code>ToList()</code>), aur har baar dobara. Dikkat: beech me data badla to result badal jaata hai, aur mehngi query baar-baar chalti hai. Fix: ek baar <code>ToList()</code>."
+    },
+    {
+     "id": "w0d4i2",
+     "q": "<code>GroupBy</code> samjhao. SQL se compare karo.",
+     "a": "<code>GroupBy(s =&gt; s.Class)</code> SQL ke GROUP BY jaisa hai. Har group <code>g</code> me <code>g.Key</code> (class ka naam) aur us group ke items hote hain, jin pe <code>g.Count()</code>, <code>g.Sum(...)</code> chala sakte ho. HAVING = GroupBy ke baad <code>Where</code>."
+    },
+    {
+     "id": "w0d4i3",
+     "q": "Do cheezon se sort kaise karoge? Do baar <code>OrderBy</code> kyun nahi?",
+     "a": "<code>OrderBy(a).ThenBy(b)</code>. Doosra <code>OrderBy</code> pehle wale sort ko hata ke sirf apne hisaab se sort karta hai. <code>ThenBy</code> sirf barabar walon ko aage sort karta hai."
+    },
+    {
+     "id": "w0d4i4",
+     "q": "Paging kaise karoge? Page 3, size 10.",
+     "a": "Pehle <code>OrderBy</code> (warna order pakka nahi), phir <code>Skip((page - 1) * size).Take(size)</code>, yaani <code>Skip(20).Take(10)</code>. SQL me ye OFFSET / FETCH hai."
+    },
+    {
+     "id": "w0d4i5",
+     "q": "<code>Max</code> aur <code>MaxBy</code> me farq? <code>Any</code> aur <code>All</code> me?",
+     "a": "<code>Max(s =&gt; s.Marks)</code> sirf value deta hai (92). <code>MaxBy(s =&gt; s.Marks)</code> poora item deta hai (wo student). <code>Any</code> = koi ek bhi match? <code>All</code> = sab match?"
+    },
+    {
+     "id": "w0d4i6",
+     "q": "Anonymous type kya hai? Iski seema kya hai?",
+     "a": "<code>new { s.Name, s.Marks }</code>: bina class banaye chhota object, <code>Select</code> me kaam aata hai. Seema: iska naam nahi hota, isliye method se return nahi kar sakte. Bahar bhejna ho to record / DTO banao."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w0d4f1",
+     "q": "Marks barabar hon to naam se sort karo.",
+     "code": "students.OrderByDescending(s => s.Marks)\n        .____(s => s.Name);",
+     "ans": [
+      "ThenBy"
+     ],
+     "why": "Doosre sort ke liye <code>ThenBy</code>. Doosra <code>OrderBy</code> pehla sort khatam kar deta."
+    },
+    {
+     "id": "w0d4f2",
+     "q": "Class ke hisaab se group banao.",
+     "code": "var groups = students.____(s => s.Class);",
+     "ans": [
+      "GroupBy"
+     ],
+     "why": "Har group me <code>g.Key</code> aur us group ke items milte hain."
+    },
+    {
+     "id": "w0d4f3",
+     "q": "Group ka naam (jisse group bana) lo.",
+     "code": ".Select(g => new { Class = g.____, Count = g.Count() })",
+     "ans": [
+      "Key"
+     ],
+     "why": "<code>g.Key</code> = jis value se group bana."
+    },
+    {
+     "id": "w0d4f4",
+     "q": "Query ko abhi chala ke pakka result lo.",
+     "code": "var snap = query.____();",
+     "ans": [
+      "ToList"
+     ],
+     "why": "<code>ToList()</code> usi waqt chala ke list bana deta hai. Baad ke badlaav usme nahi aate."
+    },
+    {
+     "id": "w0d4f5",
+     "q": "Paging poori karo.",
+     "code": ".Skip((page - 1) * size).____(size)",
+     "ans": [
+      "Take"
+     ],
+     "why": "<code>Skip</code> chhodta hai, <code>Take</code> utne items leta hai."
+    },
+    {
+     "id": "w0d4f6",
+     "q": "Sabse zyada marks wala POORA student chahiye.",
+     "code": "var top = students.____(s => s.Marks);",
+     "ans": [
+      "MaxBy"
+     ],
+     "why": "<code>MaxBy</code> poora item deta hai. <code>Max</code> sirf number deta."
     }
    ]
   },
@@ -1086,6 +1394,94 @@
      "u": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/extension-methods",
      "s": "Microsoft Learn"
     }
+   ],
+   "iv": [
+    {
+     "id": "w0d5i1",
+     "q": "Generics kya hain? Fayda kya hai?",
+     "a": "Type ko parameter bana dena: <code>List&lt;T&gt;</code>, <code>Max&lt;T&gt;</code>. Ek hi code har type ke saath chalta hai, aur galat type build pe hi pakdi jaati hai. Cast karne ki zaroorat nahi padti."
+    },
+    {
+     "id": "w0d5i2",
+     "q": "Generic constraint kya hota hai? Example do.",
+     "a": "<code>where</code> se batate hain ki <code>T</code> kaisa hona chahiye. <code>where T : class</code> (reference type), <code>where T : struct</code>, <code>where T : IComparable&lt;T&gt;</code> (tabhi <code>CompareTo</code> chalega), <code>where T : new()</code> (tabhi <code>new T()</code>)."
+    },
+    {
+     "id": "w0d5i3",
+     "q": "<code>Func</code>, <code>Action</code> aur <code>Predicate</code> me farq?",
+     "a": "Teeno method ko variable me rakhne ke type hain. <code>Func&lt;int, int, bool&gt;</code>: input leta hai, aakhri type return hai. <code>Action&lt;string&gt;</code>: kuch nahi lautata. <code>Predicate&lt;int&gt;</code>: ek input, hamesha bool."
+    },
+    {
+     "id": "w0d5i4",
+     "q": "Extension method kya hai? Kaise banta hai?",
+     "a": "Kisi purani type me bina use badle naya method jodna. Teen shartein: static class, static method, pehle parameter se pehle <code>this</code>. LINQ ke <code>Where</code>, <code>Select</code> sab extension methods hain."
+    },
+    {
+     "id": "w0d5i5",
+     "q": "<code>ref</code> aur <code>out</code> me farq?",
+     "a": "Dono me method ko asli variable milta hai, copy nahi. <code>ref</code>: variable me pehle se value honi chahiye, method padh bhi sakta hai badal bhi. <code>out</code>: method ko value deni hi padti hai, pehle se value zaroori nahi (jaise <code>TryParse</code>)."
+    },
+    {
+     "id": "w0d5i6",
+     "q": "<code>yield return</code> kya karta hai?",
+     "a": "Method ek-ek item deta hai aur wahin ruk jaata hai. Agla item tabhi banta hai jab loop maange. Poori list pehle se memory me nahi banti (deferred, LINQ jaisa)."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w0d5f1",
+     "q": "Generic method pe constraint lagao.",
+     "code": "static T Max<T>(T a, T b) ____ T : IComparable<T>\n    => a.CompareTo(b) >= 0 ? a : b;",
+     "ans": [
+      "where"
+     ],
+     "why": "<code>where T : ...</code> se batate hain ki T kaisa hona chahiye."
+    },
+    {
+     "id": "w0d5f2",
+     "q": "Do int leke bool lautane wala Func.",
+     "code": "Func<int, int, ____> isBigger = (a, b) => a > b;",
+     "ans": [
+      "bool"
+     ],
+     "why": "Func me aakhri type return type hota hai."
+    },
+    {
+     "id": "w0d5f3",
+     "q": "Ise extension method banao.",
+     "code": "public static string Shout(____ string s) => s.ToUpper() + \"!\";",
+     "ans": [
+      "this"
+     ],
+     "why": "Pehle parameter se pehle <code>this</code> = ye us type ka extension method hai."
+    },
+    {
+     "id": "w0d5f4",
+     "q": "Method ko asli variable bhejo.",
+     "code": "AddOneRef(____ v);",
+     "ans": [
+      "ref"
+     ],
+     "why": "Call pe bhi <code>ref</code> likhna padta hai, warna error CS1620."
+    },
+    {
+     "id": "w0d5f5",
+     "q": "Ek item do aur ruk jao.",
+     "code": "for (int i = 2; i <= max; i += 2)\n    ____ return i;",
+     "ans": [
+      "yield"
+     ],
+     "why": "<code>yield return</code> ek-ek item deta hai, poori list nahi banata."
+    },
+    {
+     "id": "w0d5f6",
+     "q": "Kuch na lautane wala delegate type.",
+     "code": "____<string> print = m => Console.WriteLine(m);",
+     "ans": [
+      "Action"
+     ],
+     "why": "<code>Action</code> kuch nahi lautata. Lautana ho to <code>Func</code>."
+    }
    ]
   },
   {
@@ -1294,6 +1690,94 @@
      "t": "System.Text.Json: how to",
      "u": "https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/how-to",
      "s": "Microsoft Learn"
+    }
+   ],
+   "iv": [
+    {
+     "id": "w0d6i1",
+     "q": "async / await kya hai aur kyun chahiye?",
+     "a": "Lamba intezaar wala kaam (file, network, database) karte waqt thread ko free rakhne ka tareeka. <code>await</code> pe method wahin rukta hai, par thread doosra kaam kar sakta hai. Isse app atakta nahi aur server zyada requests sambhal pata hai."
+    },
+    {
+     "id": "w0d6i2",
+     "q": "<code>Task</code> aur <code>Task&lt;T&gt;</code> me farq? <code>async void</code> kyun nahi likhte?",
+     "a": "<code>Task</code> = async ka void, kuch nahi lautata. <code>Task&lt;T&gt;</code> ko <code>await</code> karne pe <code>T</code> milta hai. <code>async void</code> ko <code>await</code> nahi kar sakte aur uska exception pakad nahi sakte, isliye hamesha <code>async Task</code>."
+    },
+    {
+     "id": "w0d6i3",
+     "q": "<code>Task.Delay</code> aur <code>Thread.Sleep</code> me farq?",
+     "a": "<code>await Task.Delay(1000)</code> 1 sec rukta hai par thread free rehta hai. <code>Thread.Sleep(1000)</code> thread ko hi rok deta hai. Async code me hamesha <code>Task.Delay</code>."
+    },
+    {
+     "id": "w0d6i4",
+     "q": "3 API calls hain, har ek 2 sec. Fast kaise karoge?",
+     "a": "Teeno ko pehle shuru karo (task variables me), phir <code>await Task.WhenAll(t1, t2, t3)</code>. Sab saath chalte hain, to ~2 sec lagte hain. Ek ke baad ek <code>await</code> karte to 6 sec."
+    },
+    {
+     "id": "w0d6i5",
+     "q": "<code>.Result</code> ya <code>.Wait()</code> kyun avoid karte hain?",
+     "a": "Ye thread ko <b>block</b> kar dete hain jab tak task poora na ho, yaani async ka fayda khatam. Kuch apps me deadlock bhi ho sakta hai. Hamesha <code>await</code> use karo."
+    },
+    {
+     "id": "w0d6i6",
+     "q": "Serialize aur Deserialize kya hain? camelCase JSON padhte waqt kya dhyan rakhoge?",
+     "a": "Serialize: object se JSON text. Deserialize: JSON text se object. <code>System.Text.Json</code> default me naam ka case dekhta hai, isliye likhte aur padhte waqt same options do (jaise <code>PropertyNamingPolicy = JsonNamingPolicy.CamelCase</code>), warna properties null / 0 aati hain."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w0d6f1",
+     "q": "Task ke andar ki value lo.",
+     "code": "string name = ____ GetNameAsync();",
+     "ans": [
+      "await"
+     ],
+     "why": "<code>await</code> Task ko khol ke andar ki value deta hai. Bina iske <code>Task&lt;string&gt;</code> milta."
+    },
+    {
+     "id": "w0d6f2",
+     "q": "Is method me await use karna hai.",
+     "code": "static ____ Task<int> GetAsync()\n{\n    await Task.Delay(50);\n    return 5;\n}",
+     "ans": [
+      "async"
+     ],
+     "why": "<code>await</code> sirf <code>async</code> method ke andar likh sakte hain."
+    },
+    {
+     "id": "w0d6f3",
+     "q": "Teeno tasks saath chalao aur sabka intezaar karo.",
+     "code": "await Task.____(a, b, c);",
+     "ans": [
+      "WhenAll"
+     ],
+     "why": "<code>WhenAll</code> sabke poora hone pe poora hota hai."
+    },
+    {
+     "id": "w0d6f4",
+     "q": "1 sec ruko, thread free rahe.",
+     "code": "await Task.____(1000);",
+     "ans": [
+      "Delay"
+     ],
+     "why": "<code>Task.Delay</code> thread nahi rokta. <code>Thread.Sleep</code> rokta hai."
+    },
+    {
+     "id": "w0d6f5",
+     "q": "Object se JSON text banao.",
+     "code": "string json = JsonSerializer.____(list);",
+     "ans": [
+      "Serialize"
+     ],
+     "why": "Serialize = object se text."
+    },
+    {
+     "id": "w0d6f6",
+     "q": "JSON text se wapas list banao.",
+     "code": "var back = JsonSerializer.____<List<Expense>>(text);",
+     "ans": [
+      "Deserialize"
+     ],
+     "why": "Deserialize = text se object. Type angle bracket me batate hain."
     }
    ]
   },
@@ -1615,6 +2099,99 @@
      "t": "Free course + certificate",
      "u": "https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/",
      "s": "freeCodeCamp"
+    }
+   ],
+   "iv": [
+    {
+     "id": "w1revi1",
+     "q": "Orders ki list hai. Customer wise total nikalna hai. Kaise karoge?",
+     "a": "<code>orders.GroupBy(o =&gt; o.Customer)</code> phir har group pe <code>g.Sum(o =&gt; o.Amount)</code>. Dictionary chahiye to <code>.ToDictionary(g =&gt; g.Key, g =&gt; g.Sum(o =&gt; o.Amount))</code>."
+    },
+    {
+     "id": "w1revi2",
+     "q": "User se umar leni hai. Galat input pe program crash nahi hona chahiye. Kaise?",
+     "a": "<code>Console.ReadLine()</code> se text lo (<code>string?</code>), phir <code>int.TryParse(text, out int age)</code>. False aaye to dobara poocho ya message do. <code>int.Parse</code> mat use karo."
+    },
+    {
+     "id": "w1revi3",
+     "q": "Ek LINQ query do baar chal rahi hai aur slow hai. Kyun? Fix kya hai?",
+     "a": "Deferred execution: query har baar chalti hai jab us pe <code>foreach</code> / <code>Count()</code> karo. Fix: ek baar <code>.ToList()</code> karke result variable me rakh lo, phir usi list ko use karo."
+    },
+    {
+     "id": "w1revi4",
+     "q": "App ki settings ko file me save aur load karna hai. Kaise karoge?",
+     "a": "Settings ka record / class banao. Save: <code>JsonSerializer.Serialize(obj, options)</code> phir <code>File.WriteAllTextAsync</code>. Load: <code>File.ReadAllTextAsync</code> phir <code>JsonSerializer.Deserialize&lt;T&gt;(text, options)</code>. Dono jagah same options, aur null aaye to default (<code>?? new()</code>)."
+    },
+    {
+     "id": "w1revi5",
+     "q": "Ek method ko doosre method me parameter ki tarah bhejna hai. Kaise?",
+     "a": "Parameter ka type <code>Func&lt;...&gt;</code> (kuch lautata ho) ya <code>Action&lt;...&gt;</code> (kuch na lautata ho) rakho, aur call pe lambda do: <code>repo.Find(p =&gt; p.Price &gt; 100)</code>. LINQ ka <code>Where</code> isi tarah kaam karta hai."
+    },
+    {
+     "id": "w1revi6",
+     "q": "List me duplicate naam hain. Sirf unique chahiye. Kaise?",
+     "a": "<code>new HashSet&lt;string&gt;(names)</code> ya <code>names.ToHashSet()</code>. HashSet duplicate khud hata deta hai. Records bhi values se compare hote hain, to same-value records ek hi gine jaate hain."
+    },
+    {
+     "id": "w1revi7",
+     "q": "1 minute me batao: C# me abhi tak kya seekha?",
+     "a": "Basics (types, decimal, TryParse, switch expression, patterns), records aur value / reference types, collections (List, Dictionary, HashSet, Stack, Queue), LINQ (filter, sort, group, aggregate, paging, deferred), generics, delegates (Func / Action), extension methods, async / await aur JSON file handling."
+    }
+   ],
+   "fill": [
+    {
+     "id": "w1revf1",
+     "q": "HashSet me daalo. true = naya tha.",
+     "code": "bool isNew = seen.____(\"Ravi\");",
+     "ans": [
+      "Add"
+     ],
+     "why": "<code>HashSet.Add</code> bool deta hai: naya tha to true, pehle se tha to false."
+    },
+    {
+     "id": "w1revf2",
+     "q": "Customer wise total ki Dictionary banao.",
+     "code": "var totals = orders.GroupBy(o => o.Customer)\n    .____(g => g.Key, g => g.Sum(o => o.Amount));",
+     "ans": [
+      "ToDictionary"
+     ],
+     "why": "Pehla lambda key banata hai, doosra value."
+    },
+    {
+     "id": "w1revf3",
+     "q": "<code>int.Parse(\"12a\")</code> ka exception pakdo.",
+     "code": "try { int.Parse(\"12a\"); }\ncatch (____ ex) { Console.WriteLine(\"Galat number\"); }",
+     "ans": [
+      "FormatException"
+     ],
+     "why": "Galat text pe <code>Parse</code> FormatException deta hai."
+    },
+    {
+     "id": "w1revf4",
+     "q": "Koi ek bhi order 10,000 se bada hai?",
+     "code": "bool any = orders.____(o => o.Amount > 10000);",
+     "ans": [
+      "Any"
+     ],
+     "why": "<code>Any</code> = koi ek bhi match? <code>All</code> = sab match?"
+    },
+    {
+     "id": "w1revf5",
+     "q": "Deconstruct me category nahi chahiye.",
+     "code": "var (name, ____, price) = p2;",
+     "ans": [
+      "_"
+     ],
+     "why": "<code>_</code> = discard: \"ye value nahi chahiye\"."
+    },
+    {
+     "id": "w1revf6",
+     "q": "WhenAll ke results ka jod nikaalo.",
+     "code": "int[] res = await Task.WhenAll(t1, t2);\nConsole.WriteLine(res.____());",
+     "ans": [
+      "Sum"
+     ],
+     "why": "<code>WhenAll</code> results ka array deta hai, us pe LINQ ka <code>Sum()</code> chal jaata hai."
     }
    ]
   }
