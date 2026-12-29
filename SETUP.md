@@ -28,9 +28,10 @@ Menu ke naam thode alag dikh sakte hain, Google UI badalta rehta hai.
    - App name `C# Study`, support email = apna email.
    - Audience = **External**.
    - Data Access > Add scopes > `.../auth/drive.file` chuno.
-   - Audience > **Publish app** dabao ("In production"). `drive.file` non-sensitive scope hai,
-     isliye Google ka verification nahi lagta. (Testing mode me chhodoge to "Test users" me
-     apna email jodna padega.)
+   - Audience > neeche **Test users** > Add users > apna Gmail jodo > Save.
+     App **Testing** mode me hi rahega, apne use ke liye yahi kaafi hai. ("Publish app" tab tak band rehta hai
+     jab tak Branding page pe home page aur privacy policy link na bharo. Uski zaroorat nahi.)
+     Testing mode me Google lagbhag har 7 din me dobara "Allow" maang sakta hai.
 4. **Client ID banao:** Clients > Create client > Application type = **Web application**.
    "Authorized JavaScript origins" me ye do jodo (sirf itna, aage koi `/path` nahi):
    - `https://sudhakar-reposits.github.io`
@@ -39,7 +40,7 @@ Menu ke naam thode alag dikh sakte hain, Google UI badalta rehta hai.
    Create dabao. Jo **Client ID** mile (`...apps.googleusercontent.com` pe khatam) use copy karo.
    Ye secret nahi hai. "Client secret" ki zaroorat nahi, use kahin mat daalo.
 5. **App me daalo:** app kholo > Sync tab > "Google OAuth Client ID" me paste > "Client ID save karo".
-   (Ya `app\config.js` me `googleClientId` me likh do, phir har device pe apne aap aa jaayega.)
+   (29 Dec 2026 se Client ID `app\config.js` me likhi hai, isliye ye step ab zaroori nahi.)
 6. **Sync karo:** "Sync karo" dabao > Google account chuno > Allow. Pehli baar Drive pe file ban jaayegi.
 
 ## Phone pe install
@@ -68,5 +69,6 @@ Har naye study material ke saath Claude `app-content` me us din ka unit jodta ha
 - **"Error 400: origin_mismatch" / "redirect_uri_mismatch":** Part B step 4 ka origin galat hai. Link ka sirf shuru ka hissa
   (`https://sudhakar-reposits.github.io`) hona chahiye. Badlaav lagne me 5 min lag sakte hain.
 - **"Access blocked: app has not completed verification":** app Testing mode me hai aur tumhara email test users me nahi hai.
+- **"Google hasn't verified this app" screen:** Testing mode me ye aati hai. **Continue** dabao (app tumhara apna hai).
 - **iPhone pe home screen wale app me sign-in na khule:** Safari me link kholke wahan Sync karo.
 - **PC pe local chalana:** `py -m http.server 8765 --bind 127.0.0.1 --directory E:\Personal\Plan\app`, phir `http://localhost:8765`.
