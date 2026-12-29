@@ -418,6 +418,19 @@
 
   /* ---------- start ---------- */
   paintChip(); render();
-  fetch("content.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(p => { if (p && takeContent(p)) render(); else if (!content) render(); }).catch(() => { });
+  // Pull the newest content pack at start, and again whenever the app comes back to the front
+  // (an installed app can stay open in the background for days).
+  let lastPull = 0;
+  function pullContent() {
+    if (Date.now() - lastPull < 60000) return;
+    lastPull = Date.now();
+    const first = !content;
+    fetch("content.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(p => {
+      if (p && takeContent(p)) { if (!run) render(); if (!first) toast(`Naya content aa gaya: ${units().length} din.`); }
+      else if (!content) render();
+    }).catch(() => { lastPull = 0; });
+  }
+  pullContent();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullContent(); });
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => { });
 })();

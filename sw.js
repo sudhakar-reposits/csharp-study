@@ -1,7 +1,7 @@
 // Service worker: lets the app open without internet.
 // Shell files: answer from cache at once, refresh the cache in the background.
 // content.json: try the network first (newest content), fall back to the cached copy.
-const CACHE = "study-v2";
+const CACHE = "study-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-180.png", "content.json"];
 
