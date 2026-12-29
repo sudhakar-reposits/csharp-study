@@ -67,7 +67,7 @@
     const c = $("#syncChip"); if (!c) return;
     c.className = "chip";
     if (!clientId()) { c.textContent = "Drive: setup baaki"; return; }
-    if (cfg.dirty) { c.textContent = "Sync baaki"; c.classList.add("warn"); return; }
+    if (cfg.dirty || !cfg.lastSync) { c.textContent = "Sync baaki"; c.classList.add("warn"); return; }
     c.textContent = "Synced"; c.classList.add("ok");
   }
   const meter = pct => `<div class="meter"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
