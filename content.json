@@ -1,0 +1,1301 @@
+{
+ "pack": "2026-12-29T20:24:00",
+ "title": "C# Study",
+ "units": [
+  {
+   "id": "w0d1",
+   "date": "2026-11-17",
+   "label": "17 Nov",
+   "day": "Tue",
+   "title": "C# basics + pattern matching",
+   "week": "Week 0",
+   "topics": "top-level statements, decimal, TryParse, format, switch expression, patterns",
+   "notes": [
+    {
+     "h": "Program ka dhaancha",
+     "html": "<ul><li><code>dotnet new console -n P01_Hello</code> naya project banata hai, <code>dotnet run</code> chalata hai.</li><li><b>Top-level statements:</b> <code>Program.cs</code> me seedha code likho, <code>Main</code> method ki zaroorat nahi. Ek project me sirf <b>ek</b> file me aisa code ho sakta hai (warna error CS8802).</li><li><code>var</code> = type compiler khud samajh leta hai: <code>var age = 30;</code> (int).</li><li><b>String interpolation:</b> <code>$\"Naam: {name}, umar: {age}\"</code>.</li></ul>"
+    },
+    {
+     "h": "Numbers, paise aur format",
+     "html": "<div class=\"tw\"><table><tr><th>Type</th><th>Kab</th><th>Example</th></tr><tr><td><code>int</code></td><td>poore number</td><td><code>int qty = 5;</code></td></tr><tr><td><code>double</code></td><td>science / maths</td><td><code>double avg = 7.5;</code></td></tr><tr><td><code>decimal</code></td><td><b>paise</b> (exact)</td><td><code>decimal price = 499.99m;</code></td></tr></table></div><p>Format: <code>{x,-8}</code> = left me 8 jagah, <code>{x,10}</code> = right me 10, <code>{x:N2}</code> = comma + 2 decimal, <code>{x:F1}</code> = 1 decimal, <code>{d:dd-MM-yyyy}</code> = date.</p><pre>decimal fee = 1499.5m;\nConsole.WriteLine($\"{\"Fee\",-6}|{fee,10:N2}|\");\n// Fee   |  1,499.50|</pre>"
+    },
+    {
+     "h": "Safe input: TryParse",
+     "html": "<p><code>Console.ReadLine()</code> <code>string?</code> deta hai (<code>?</code> = null ho sakta hai). <code>int.Parse(\"abc\")</code> crash karta hai, <code>int.TryParse</code> nahi.</p><pre>Console.Write(\"Umar: \");\nstring? text = Console.ReadLine();\nif (int.TryParse(text, out int age))\n    Console.WriteLine($\"Agle saal {age + 1}\");\nelse\n    Console.WriteLine(\"Number likho\");</pre><p><code>TryParse</code> <b>bool</b> lautata hai. Number <code>out int age</code> me aata hai (fail hua to 0).</p>"
+    },
+    {
+     "h": "switch expression + patterns",
+     "html": "<pre>string group = age switch\n{\n    &lt; 0            =&gt; throw new ArgumentException(\"galat\"),\n    &lt; 18           =&gt; \"Bachcha\",\n    &gt;= 18 and &lt; 60 =&gt; \"Adult\",\n    _              =&gt; \"Senior\"\n};</pre><ul><li>Upar se neeche check hota hai, <b>pehla match jeetta hai</b>.</li><li><code>_</code> = baaki sab. Na likho to warning CS8509, aur koi arm match na hua to run pe exception.</li><li>Bada range pehle likh diya (jaise <code>&lt;= 300</code> phir <code>&lt;= 100</code>) to build error CS8510: neeche wala arm kabhi chal hi nahi sakta.</li><li>Patterns: relational (<code>&lt; 18</code>), <code>and</code> / <code>or</code> / <code>not</code>, tuple (<code>(\"Pune\", &lt;= 5)</code>), type (<code>Circle c</code>), property (<code>{ Radius: &gt; 10 }</code>).</li></ul>"
+    },
+    {
+     "h": "Chhote methods",
+     "html": "<ul><li>Expression-bodied method: <code>static int Sq(int x) =&gt; x * x;</code> (ek line, <code>return</code> nahi likhna).</li><li><code>const decimal Tax = 0.18m;</code> = value kabhi nahi badlegi.</li><li>Throw expression: <code>name ?? throw new ArgumentNullException(nameof(name))</code>.</li><li><code>1_000_000</code> me underscore sirf padhne ke liye hai, value 1000000 hi hai.</li></ul>"
+    }
+   ],
+   "cards": [
+    {
+     "id": "w0d1c1",
+     "q": "Paise ke liye kaunsa type, aur kyun?",
+     "a": "<code>decimal</code> (jaise <code>499.99m</code>). Ye exact hota hai. <code>double</code> me chhoti rounding galti aati hai."
+    },
+    {
+     "id": "w0d1c2",
+     "q": "<code>int.Parse</code> aur <code>int.TryParse</code> me farq?",
+     "a": "<code>Parse</code> galat input pe crash karta hai (FormatException). <code>TryParse</code> bool deta hai aur number <code>out</code> me. Fail hua to false aur 0."
+    },
+    {
+     "id": "w0d1c3",
+     "q": "<code>{amt,10:N2}</code> ka matlab?",
+     "a": "10 jagah me right align, comma ke saath 2 decimal. <code>-10</code> hota to left align."
+    },
+    {
+     "id": "w0d1c4",
+     "q": "Switch expression me <code>_</code> kya hai?",
+     "a": "Baaki sab (default). Na ho to warning CS8509. Koi arm match na hua to SwitchExpressionException."
+    },
+    {
+     "id": "w0d1c5",
+     "q": "<code>string?</code> me <code>?</code> ka matlab?",
+     "a": "Ye variable null ho sakta hai. <code>Console.ReadLine()</code> <code>string?</code> deta hai."
+    },
+    {
+     "id": "w0d1c6",
+     "q": "Top-level statements kya hain?",
+     "a": "<code>Program.cs</code> me bina <code>Main</code> ke seedha code. Ek project me sirf ek file me (warna CS8802)."
+    },
+    {
+     "id": "w0d1c7",
+     "q": "Switch expression me arms ka order kyun zaroori hai?",
+     "a": "Pehla match jeetta hai. Chhoti shart pehle likho. Bada range pehle likha to error CS8510."
+    },
+    {
+     "id": "w0d1c8",
+     "q": "Expression-bodied method kya hai?",
+     "a": "<code>static int Sq(int x) =&gt; x * x;</code> Ek line ka method, <code>{ return ...; }</code> ki zaroorat nahi."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "w0d1q1",
+     "q": "Bill ka amount rakhne ke liye sabse sahi type?",
+     "opts": [
+      "<code>float</code>",
+      "<code>double</code>",
+      "<code>decimal</code>",
+      "<code>int</code>"
+     ],
+     "ans": 2,
+     "why": "Paise ke liye <code>decimal</code>: exact hota hai. <code>double</code> / <code>float</code> me rounding galti aati hai."
+    },
+    {
+     "id": "w0d1q2",
+     "q": "Is code ke baad <code>ok</code> aur <code>n</code> kya honge?",
+     "opts": [
+      "<code>true</code> aur <code>0</code>",
+      "Program crash hoga",
+      "<code>false</code> aur <code>0</code>",
+      "<code>false</code> aur <code>-1</code>"
+     ],
+     "ans": 2,
+     "why": "<code>TryParse</code> crash nahi karta. Fail hone pe false lautata hai aur <code>n</code> me 0 rakhta hai.",
+     "code": "bool ok = int.TryParse(\"abc\", out int n);"
+    },
+    {
+     "id": "w0d1q3",
+     "q": "Output kya aayega? (<code>.</code> ki jagah space samjho)",
+     "opts": [
+      "<code>5...|..ab|</code>",
+      "<code>5|ab|</code>",
+      "<code>0005|ab00|</code>",
+      "<code>...5|ab..|</code>"
+     ],
+     "ans": 3,
+     "why": "<code>,4</code> = 4 jagah me right align. <code>,-4</code> = 4 jagah me left align.",
+     "code": "Console.WriteLine($\"{5,4}|{\"ab\",-4}|\");"
+    },
+    {
+     "id": "w0d1q4",
+     "q": "Switch expression me <code>&lt;= 300</code> wala arm <code>&lt;= 100</code> wale se PEHLE likh diya. Kya hoga?",
+     "opts": [
+      "Run pe exception aayega",
+      "Build error CS8510: neeche wala arm kabhi chal nahi sakta",
+      "Kuch farq nahi padta",
+      "Chalega, par 50 units pe galat jawab"
+     ],
+     "ans": 1,
+     "why": "Compiler pakad leta hai ki <code>&lt;= 100</code> wala arm kabhi match nahi hoga, isliye build hi nahi hota."
+    },
+    {
+     "id": "w0d1q5",
+     "q": "Switch expression me <code>_</code> nahi likha aur run pe koi arm match nahi hua. Kya hoga?",
+     "opts": [
+      "<code>null</code> milega",
+      "Program chupchaap aage badhega",
+      "SwitchExpressionException",
+      "Pehla arm chal jaayega"
+     ],
+     "ans": 2,
+     "why": "Build pe warning CS8509 aati hai, aur run pe match na hone se SwitchExpressionException."
+    },
+    {
+     "id": "w0d1q6",
+     "q": "<code>string? name = Console.ReadLine();</code> me <code>?</code> ka matlab?",
+     "opts": [
+      "<code>name</code> ek sawal hai",
+      "<code>name</code> optional parameter hai",
+      "<code>name</code> null ho sakta hai",
+      "Compiler type khud chunega"
+     ],
+     "ans": 2,
+     "why": "<code>string?</code> = nullable reference type. Input na mile to <code>ReadLine()</code> null de sakta hai."
+    },
+    {
+     "id": "w0d1q7",
+     "q": "Ek project me do alag <code>.cs</code> files me top-level code likha. Kya hoga?",
+     "opts": [
+      "Warning aayegi par chalega",
+      "Build error CS8802",
+      "Dono files chalengi, ek ke baad ek",
+      "Sirf pehli file chalegi"
+     ],
+     "ans": 1,
+     "why": "Sirf ek file me top-level statements ho sakte hain."
+    },
+    {
+     "id": "w0d1q8",
+     "q": "<code>Ship(\"Delhi\", 3)</code> kya lautayega?",
+     "opts": [
+      "<code>80</code>",
+      "<code>40</code>",
+      "<code>150</code>",
+      "<code>100</code>"
+     ],
+     "ans": 3,
+     "why": "City Pune nahi hai, to pehle do arms match nahi hue. Teesra <code>(_, &lt;= 5)</code>: koi bhi city, weight 5 ya kam. Match.",
+     "code": "static decimal Ship(string city, int weight) => (city, weight) switch\n{\n    (\"Pune\", <= 5) => 40m,\n    (\"Pune\", _)    => 80m,\n    (_, <= 5)      => 100m,\n    _              => 150m\n};"
+    },
+    {
+     "id": "w0d1q9",
+     "q": "<code>static int Sq(int x) =&gt; x * x;</code> ko kya kehte hain?",
+     "opts": [
+      "Extension method",
+      "Generic method",
+      "Expression-bodied method",
+      "Lambda variable"
+     ],
+     "ans": 2,
+     "why": "<code>=&gt;</code> ke saath ek line ka method = expression-bodied. Lambda variable me rakha jaata hai (<code>Func&lt;...&gt; f = x =&gt; ...</code>)."
+    },
+    {
+     "id": "w0d1q10",
+     "q": "<code>int a = 1_000_000;</code> me underscore kya karta hai?",
+     "opts": [
+      "Kuch nahi, sirf padhne me aasaan",
+      "Number ko string bana deta hai",
+      "Number ko 1000 se guna karta hai",
+      "Compile error deta hai"
+     ],
+     "ans": 0,
+     "why": "Digit separator hai. Value 1000000 hi rehti hai."
+    }
+   ],
+   "links": [
+    {
+     "t": "C# ka tour (overview)",
+     "u": "https://learn.microsoft.com/dotnet/csharp/tour-of-csharp/",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Pattern matching",
+     "u": "https://learn.microsoft.com/dotnet/csharp/fundamentals/functional/pattern-matching",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "switch expression",
+     "u": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/switch-expression",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "String interpolation + format",
+     "u": "https://learn.microsoft.com/dotnet/csharp/language-reference/tokens/interpolated",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Free course: C# basics (certificate ke saath)",
+     "u": "https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/",
+     "s": "freeCodeCamp"
+    }
+   ]
+  },
+  {
+   "id": "w0d2",
+   "date": "2026-11-18",
+   "label": "18 Nov",
+   "day": "Wed",
+   "title": "Records, init, with, required",
+   "week": "Week 0",
+   "topics": "class vs record vs struct, value equality, with, init, required, Deconstruct",
+   "notes": [
+    {
+     "h": "Class = reference type",
+     "html": "<p>Class ka variable object ka <b>address</b> rakhta hai. <code>var b = a;</code> se naya object nahi banta: dono ek hi object ko dekhte hain.</p><pre>var a = new Account { Name = \"Ravi\" };\nvar b = a;                    // same object\nb.Name = \"Asha\";\nConsole.WriteLine(a.Name);    // Asha</pre>"
+    },
+    {
+     "h": "Record: data ki class",
+     "html": "<pre>record Person(string Name, int Age);   // positional record\n\nvar p1 = new Person(\"Ravi\", 30);\nvar p2 = new Person(\"Ravi\", 30);\nConsole.WriteLine(p1 == p2);   // True (values same)\nConsole.WriteLine(p1);         // Person { Name = Ravi, Age = 30 }\nvar (name, age) = p1;          // Deconstruct</pre><p>Record me ye sab <b>free</b> milta hai: value equality (<code>==</code>), achha <code>ToString</code>, <code>with</code>, <code>Deconstruct</code>. Positional record ki properties <code>init</code> hoti hain, yaani baad me badal nahi sakte.</p>"
+    },
+    {
+     "h": "init, required, with",
+     "html": "<div class=\"tw\"><table><tr><th>Keyword</th><th>Matlab</th></tr><tr><td><code>init</code></td><td>sirf banate waqt set, baad me nahi</td></tr><tr><td><code>required</code></td><td>banate waqt dena zaroori, warna error CS9035</td></tr><tr><td><code>with</code></td><td>copy bana ke kuch badlo. <b>Original nahi badalta</b></td></tr></table></div><pre>var p3 = p1 with { Age = 31 };   // p1 abhi bhi 30\n\nclass Order\n{\n    public required int Id { get; init; }\n}\nvar o = new Order { Id = 1 };</pre>"
+    },
+    {
+     "h": "class vs record vs struct",
+     "html": "<div class=\"tw\"><table><tr><th></th><th>class</th><th>record</th><th>struct</th></tr><tr><td>Type</td><td>reference</td><td>reference</td><td>value (copy)</td></tr><tr><td><code>==</code></td><td>same object?</td><td>same values?</td><td>values (<code>Equals</code>)</td></tr><tr><td>Kab</td><td>behaviour, service</td><td>data, DTO</td><td>chhota data</td></tr></table></div><ul><li>Struct assign karne pe <b>poori copy</b> banti hai. Copy badlo to original nahi badalta.</li><li><code>HashSet</code> me same values ke do records ek hi gine jaate hain.</li></ul>"
+    }
+   ],
+   "cards": [
+    {
+     "id": "w0d2c1",
+     "q": "Record me kya-kya free milta hai?",
+     "a": "Value equality (<code>==</code>), achha <code>ToString</code>, <code>with</code>, <code>Deconstruct</code>."
+    },
+    {
+     "id": "w0d2c2",
+     "q": "<code>with</code> original object ko badalta hai?",
+     "a": "Nahi. Nayi copy banata hai jisme sirf batayi hui property alag hoti hai."
+    },
+    {
+     "id": "w0d2c3",
+     "q": "<code>init</code> aur <code>set</code> me farq?",
+     "a": "<code>set</code> kabhi bhi badal sakte ho. <code>init</code> sirf object banate waqt, baad me nahi."
+    },
+    {
+     "id": "w0d2c4",
+     "q": "<code>required</code> kya karta hai?",
+     "a": "Object banate waqt wo property dena zaroori ho jaata hai. Na do to build error CS9035."
+    },
+    {
+     "id": "w0d2c5",
+     "q": "Same values ke do records ka <code>==</code>? Aur do classes ka?",
+     "a": "Records: True (values compare). Classes: False (dekhta hai same object hai ya nahi)."
+    },
+    {
+     "id": "w0d2c6",
+     "q": "Struct ko doosre variable me assign karne pe kya hota hai?",
+     "a": "Poori copy banti hai. Copy badalne se original nahi badalta."
+    },
+    {
+     "id": "w0d2c7",
+     "q": "Kab record, kab class?",
+     "a": "Data / DTO / API response = record. Behaviour aur identity wali cheez (service, entity) = class."
+    },
+    {
+     "id": "w0d2c8",
+     "q": "<code>var (name, age) = person;</code> ko kya kehte hain?",
+     "a": "Deconstruction. Positional record me <code>Deconstruct</code> free milta hai."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "w0d2q1",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>P == P</code>",
+      "Build error",
+      "<code>True</code>",
+      "<code>False</code>"
+     ],
+     "ans": 2,
+     "why": "Record ka <code>==</code> values compare karta hai. Dono ki values same hain.",
+     "code": "record P(string N, int A);\nvar a = new P(\"R\", 30);\nvar b = new P(\"R\", 30);\nConsole.WriteLine(a == b);"
+    },
+    {
+     "id": "w0d2q2",
+     "q": "<code>P</code> ko record ki jagah <b>class</b> bana do (same properties). Ab <code>a == b</code>?",
+     "opts": [
+      "Run pe exception",
+      "<code>False</code>",
+      "<code>True</code>",
+      "Build error"
+     ],
+     "ans": 1,
+     "why": "Class ka <code>==</code> dekhta hai ki dono variable same object ko dekh rahe hain ya nahi. Yahan do alag objects hain."
+    },
+    {
+     "id": "w0d2q3",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>30 30</code>",
+      "<code>31 31</code>",
+      "<code>31 30</code>",
+      "<code>30 31</code>"
+     ],
+     "ans": 3,
+     "why": "<code>with</code> nayi copy banata hai. Original <code>a</code> nahi badalta.",
+     "code": "var a = new P(\"R\", 30);\nvar a2 = a with { A = 31 };\nConsole.WriteLine($\"{a.A} {a2.A}\");"
+    },
+    {
+     "id": "w0d2q4",
+     "q": "<code>init</code> property kab set ho sakti hai?",
+     "opts": [
+      "Kabhi bhi",
+      "Sirf class ke andar se",
+      "Kabhi nahi",
+      "Sirf object banate waqt"
+     ],
+     "ans": 3,
+     "why": "<code>init</code> = initialization ke waqt hi. Baad me <code>obj.Prop = ...</code> build error deta hai."
+    },
+    {
+     "id": "w0d2q5",
+     "q": "<code>required</code> property di hi nahi. Kya hoga?",
+     "opts": [
+      "Property null rahegi",
+      "Sirf warning",
+      "Build error CS9035",
+      "Run pe exception"
+     ],
+     "ans": 2,
+     "why": "<code>required</code> compiler se check karwata hai. Bina diye build nahi hota."
+    },
+    {
+     "id": "w0d2q6",
+     "q": "<code>Console.WriteLine(a);</code> kya chhaapega? (<code>a</code> = <code>new P(\"R\", 30)</code>, P record hai)",
+     "opts": [
+      "<code>P</code>",
+      "<code>R, 30</code>",
+      "<code>{\"N\":\"R\",\"A\":30}</code>",
+      "<code>P { N = R, A = 30 }</code>"
+     ],
+     "ans": 3,
+     "why": "Record ka <code>ToString</code> naam ke saath saari properties dikhata hai. Class sirf type ka naam deti."
+    },
+    {
+     "id": "w0d2q7",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>0</code>",
+      "<code>1</code>",
+      "Build error",
+      "<code>5</code>"
+     ],
+     "ans": 1,
+     "why": "Struct value type hai. <code>p2 = p1</code> poori copy banata hai, isliye <code>p1</code> nahi badla.",
+     "code": "struct Pt { public int X; }\n\nvar p1 = new Pt { X = 1 };\nvar p2 = p1;\np2.X = 5;\nConsole.WriteLine(p1.X);"
+    },
+    {
+     "id": "w0d2q8",
+     "q": "Wahi code, par <code>Pt</code> ab <b>class</b> hai. <code>p1.X</code>?",
+     "opts": [
+      "<code>1</code>",
+      "Build error",
+      "<code>0</code>",
+      "<code>5</code>"
+     ],
+     "ans": 3,
+     "why": "Class reference type hai. <code>p2</code> aur <code>p1</code> same object ko dekhte hain."
+    },
+    {
+     "id": "w0d2q9",
+     "q": "Same values ke do records <code>HashSet</code> me daale. <code>Count</code>?",
+     "opts": [
+      "Exception",
+      "<code>2</code>",
+      "<code>0</code>",
+      "<code>1</code>"
+     ],
+     "ans": 3,
+     "why": "HashSet equality se duplicate pehchanta hai. Record me values same = same item."
+    },
+    {
+     "id": "w0d2q10",
+     "q": "<code>var (n, age) = a;</code> (a ek positional record hai) ko kya kehte hain?",
+     "opts": [
+      "Boxing",
+      "Projection",
+      "Deconstruction",
+      "Pattern matching"
+     ],
+     "ans": 2,
+     "why": "Positional record ko seedha variables me tod sakte hain: <code>Deconstruct</code> free milta hai."
+    }
+   ],
+   "links": [
+    {
+     "t": "Records (intro)",
+     "u": "https://learn.microsoft.com/dotnet/csharp/fundamentals/types/records",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "record: poora reference",
+     "u": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "with expression",
+     "u": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/with-expression",
+     "s": "Microsoft Learn"
+    }
+   ]
+  },
+  {
+   "id": "w0d3",
+   "date": "2026-11-19",
+   "label": "19 Nov",
+   "day": "Thu",
+   "title": "Collections + LINQ ki shuruaat",
+   "week": "Week 0",
+   "topics": "List, Dictionary, HashSet, Stack, Queue, Where, Select, OrderBy, First, Any",
+   "notes": [
+    {
+     "h": "List<T>: order wali list",
+     "html": "<pre>List&lt;string&gt; items = [\"Doodh\", \"Chai\"];\nitems.Add(\"Cheeni\");\nitems.Insert(0, \"Atta\");\nConsole.WriteLine(items[^1]);                // Cheeni (aakhri item)\nConsole.WriteLine(items.Contains(\"Chai\"));   // True</pre><p>Order rehta hai, index se milta hai, duplicate chalte hain. Methods: <code>Add</code>, <code>Insert</code>, <code>Remove</code>, <code>Contains</code>, <code>Sort</code>, <code>Find</code>, <code>Count</code>.</p>"
+    },
+    {
+     "h": "Dictionary<K,V>: key se turant value",
+     "html": "<pre>var phone = new Dictionary&lt;string, string&gt; { [\"Ravi\"] = \"98...\" };\nphone[\"Asha\"] = \"91...\";                  // nahi hai to add, hai to update\nbool added = phone.TryAdd(\"Ravi\", \"00\");  // false: pehle se hai, value nahi badli\nif (phone.TryGetValue(\"Kiran\", out var num))\n    Console.WriteLine(num);\nelse\n    Console.WriteLine(\"Nahi mila\");</pre><ul><li><code>phone[\"Kiran\"]</code> padha aur key nahi hai = <b>KeyNotFoundException</b>. User ya file ka data ho to <code>TryGetValue</code>.</li><li><code>GetValueOrDefault(key)</code>: nahi mila to default (int ke liye 0). Word count: <code>counts[w] = counts.GetValueOrDefault(w) + 1;</code></li></ul>"
+    },
+    {
+     "h": "HashSet, Stack, Queue",
+     "html": "<div class=\"tw\"><table><tr><th>Collection</th><th>Kaam</th><th>Methods</th></tr><tr><td><code>HashSet&lt;T&gt;</code></td><td>sirf unique, tez \"hai ya nahi\"</td><td><code>Add</code> (bool deta hai), <code>Contains</code></td></tr><tr><td><code>Stack&lt;T&gt;</code></td><td>last in, first out (Undo)</td><td><code>Push</code>, <code>Pop</code>, <code>Peek</code></td></tr><tr><td><code>Queue&lt;T&gt;</code></td><td>first in, first out (line)</td><td><code>Enqueue</code>, <code>Dequeue</code></td></tr></table></div><p><code>seen.Add(\"Ravi\")</code> pehli baar <code>true</code>, dobara <code>false</code> (pehle se hai).</p>"
+    },
+    {
+     "h": "LINQ ki shuruaat",
+     "html": "<pre>int[] nums = [5, 12, 8, 21, 3];\nvar big = nums.Where(n =&gt; n &gt; 6).OrderBy(n =&gt; n);   // 8, 12, 21\nvar doubled = nums.Select(n =&gt; n * 2);              // 10, 24, 16, 42, 6\nbool any = nums.Any(n =&gt; n &gt; 20);                   // True\nint first = nums.First(n =&gt; n &gt; 10);                // 12</pre><ul><li><code>Where</code> = filter (items kam ho sakte hain). <code>Select</code> = har item badlo (count same rehta hai).</li><li><code>First</code> ko kuch na mile to exception. <code>FirstOrDefault</code> ko na mile to default (0 / null).</li></ul>"
+    }
+   ],
+   "cards": [
+    {
+     "id": "w0d3c1",
+     "q": "Kab List, kab Dictionary, kab HashSet?",
+     "a": "List: order + index + duplicate. Dictionary: key se turant value. HashSet: sirf unique + tez \"hai ya nahi\"."
+    },
+    {
+     "id": "w0d3c2",
+     "q": "Dictionary me aisi key padhi jo hai hi nahi (<code>d[\"x\"]</code>). Kya hoga?",
+     "a": "KeyNotFoundException. Bachne ke liye <code>TryGetValue</code> ya <code>GetValueOrDefault</code>."
+    },
+    {
+     "id": "w0d3c3",
+     "q": "<code>TryGetValue</code> kaise kaam karta hai?",
+     "a": "<code>d.TryGetValue(key, out var v)</code>: mila to true aur value <code>v</code> me. Nahi mila to false, crash nahi."
+    },
+    {
+     "id": "w0d3c4",
+     "q": "<code>TryAdd</code> kab false deta hai?",
+     "a": "Jab key pehle se hai. Tab value badalti nahi."
+    },
+    {
+     "id": "w0d3c5",
+     "q": "<code>HashSet.Add</code> kya lautata hai?",
+     "a": "bool: naya item tha to true, pehle se tha to false."
+    },
+    {
+     "id": "w0d3c6",
+     "q": "Stack aur Queue me farq?",
+     "a": "Stack: last in, first out (Push / Pop). Queue: first in, first out (Enqueue / Dequeue)."
+    },
+    {
+     "id": "w0d3c7",
+     "q": "<code>list[^1]</code> kya hai?",
+     "a": "List ka aakhri item. <code>^2</code> = aakhri se doosra."
+    },
+    {
+     "id": "w0d3c8",
+     "q": "<code>Where</code> aur <code>Select</code> me farq?",
+     "a": "<code>Where</code> filter karta hai (items kam). <code>Select</code> har item ko badalta hai (count same)."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "w0d3q1",
+     "q": "<code>var d = new Dictionary&lt;string, int&gt; { [\"a\"] = 1 };</code> Ab <code>d[\"zzz\"]</code> padha. Kya hoga?",
+     "opts": [
+      "KeyNotFoundException",
+      "Nayi key ban jaayegi",
+      "<code>0</code> milega",
+      "<code>null</code> milega"
+     ],
+     "ans": 0,
+     "why": "Indexer se missing key padhna crash karta hai. <code>TryGetValue</code> ya <code>GetValueOrDefault</code> use karo."
+    },
+    {
+     "id": "w0d3q2",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>False 1</code>",
+      "<code>True 1</code>",
+      "<code>True 2</code>",
+      "<code>False 2</code>"
+     ],
+     "ans": 0,
+     "why": "Key pehle se thi, to <code>TryAdd</code> ne false diya aur value nahi badli.",
+     "code": "var d = new Dictionary<string, int> { [\"a\"] = 1 };\nbool r = d.TryAdd(\"a\", 2);\nConsole.WriteLine($\"{r} {d[\"a\"]}\");"
+    },
+    {
+     "id": "w0d3q3",
+     "q": "<code>new HashSet&lt;int&gt; { 1, 2, 2, 3 }.Count</code> kya hai?",
+     "opts": [
+      "<code>4</code>",
+      "Build error",
+      "<code>2</code>",
+      "<code>3</code>"
+     ],
+     "ans": 3,
+     "why": "HashSet sirf unique rakhta hai. Doosra 2 add hi nahi hua."
+    },
+    {
+     "id": "w0d3q4",
+     "q": "Stack me 1, 2, 3 <code>Push</code> kiye. <code>Pop()</code> kya dega?",
+     "opts": [
+      "Exception",
+      "<code>2</code>",
+      "<code>1</code>",
+      "<code>3</code>"
+     ],
+     "ans": 3,
+     "why": "Stack = last in, first out. Aakhri daala hua sabse pehle nikalta hai."
+    },
+    {
+     "id": "w0d3q5",
+     "q": "Queue me 1, 2, 3 <code>Enqueue</code> kiye. <code>Dequeue()</code> kya dega?",
+     "opts": [
+      "<code>1</code>",
+      "Exception",
+      "<code>3</code>",
+      "<code>2</code>"
+     ],
+     "ans": 0,
+     "why": "Queue = first in, first out. Jo pehle aaya wo pehle niklega."
+    },
+    {
+     "id": "w0d3q6",
+     "q": "<code>List&lt;int&gt; nums = [1, 2, 3, 4];</code> <code>nums[^1]</code> kya hai?",
+     "opts": [
+      "<code>4</code>",
+      "<code>3</code>",
+      "Build error",
+      "<code>1</code>"
+     ],
+     "ans": 0,
+     "why": "<code>^1</code> = end se pehla, yaani aakhri item."
+    },
+    {
+     "id": "w0d3q7",
+     "q": "<code>nums.Select(n =&gt; n * 2)</code> (nums = 1, 2, 3, 4) kya dega?",
+     "opts": [
+      "<code>2, 4, 6, 8</code>",
+      "<code>1, 2, 3, 4</code>",
+      "<code>2, 4</code>",
+      "<code>20</code>"
+     ],
+     "ans": 0,
+     "why": "<code>Select</code> har item ko badalta hai. Items utne hi rehte hain."
+    },
+    {
+     "id": "w0d3q8",
+     "q": "<code>nums.First(n =&gt; n &gt; 10)</code> (nums = 1, 2, 3, 4). Kya hoga?",
+     "opts": [
+      "<code>0</code> milega",
+      "InvalidOperationException",
+      "<code>null</code> milega",
+      "<code>4</code> milega"
+     ],
+     "ans": 1,
+     "why": "<code>First</code> ko match na mile to exception. <code>FirstOrDefault</code> hota to 0 milta."
+    },
+    {
+     "id": "w0d3q9",
+     "q": "<code>counts</code> ek khaali <code>Dictionary&lt;string, int&gt;</code> hai. <code>counts.GetValueOrDefault(\"x\")</code>?",
+     "opts": [
+      "<code>null</code>",
+      "<code>0</code>",
+      "KeyNotFoundException",
+      "<code>-1</code>"
+     ],
+     "ans": 1,
+     "why": "Key nahi mili to type ka default: int ke liye 0. Isiliye word count me <code>+ 1</code> chal jaata hai."
+    },
+    {
+     "id": "w0d3q10",
+     "q": "Visitors ke naam me se sirf unique chahiye, aur baar-baar check karna hai \"ye aaya tha?\". Kaunsa collection?",
+     "opts": [
+      "<code>Queue&lt;string&gt;</code>",
+      "<code>Stack&lt;string&gt;</code>",
+      "<code>HashSet&lt;string&gt;</code>",
+      "<code>List&lt;string&gt;</code>"
+     ],
+     "ans": 2,
+     "why": "HashSet duplicate khud hata deta hai aur <code>Contains</code> bahut tez hota hai."
+    }
+   ],
+   "links": [
+    {
+     "t": "Collections ka overview",
+     "u": "https://learn.microsoft.com/dotnet/standard/collections/",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Dictionary: saare methods",
+     "u": "https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "LINQ: introduction",
+     "u": "https://learn.microsoft.com/dotnet/csharp/linq/get-started/introduction-to-linq-queries",
+     "s": "Microsoft Learn"
+    }
+   ]
+  },
+  {
+   "id": "w0d4",
+   "date": "2026-11-20",
+   "label": "20 Nov",
+   "day": "Fri",
+   "title": "LINQ deep",
+   "week": "Week 0",
+   "topics": "lambda, GroupBy, aggregates, OrderBy / ThenBy, paging, projection, deferred execution",
+   "notes": [
+    {
+     "h": "Lambda ko todo",
+     "html": "<p><code>s =&gt; s.Marks &gt;= 80</code></p><ul><li><code>s</code> = list ka ek item (naam tum rakhte ho).</li><li><code>=&gt;</code> = \"ye karo\".</li><li>Right side = jo lautana hai (yahan bool).</li></ul><p>LINQ ye chhota function har item pe chalata hai.</p>"
+    },
+    {
+     "h": "GroupBy = SQL ka GROUP BY",
+     "html": "<pre>var report = students\n    .GroupBy(s =&gt; s.Class)\n    .Select(g =&gt; new { Class = g.Key, Count = g.Count(),\n                       Avg = g.Average(s =&gt; s.Marks) });</pre><ul><li>Har <code>g</code> ek group hai. <code>g.Key</code> = jis cheez se group kiya. <code>g</code> khud us group ke items ki list hai.</li><li>SQL ka <code>HAVING</code> = <code>GroupBy</code> ke baad <code>Where</code>.</li></ul>"
+    },
+    {
+     "h": "Aggregates: poori list se ek jawab",
+     "html": "<div class=\"tw\"><table><tr><th>Method</th><th>Kya deta hai</th></tr><tr><td><code>Count()</code>, <code>Sum(x =&gt; ...)</code>, <code>Average(...)</code></td><td>number</td></tr><tr><td><code>Min(...)</code>, <code>Max(...)</code></td><td>sirf value (jaise 92)</td></tr><tr><td><code>MinBy(...)</code>, <code>MaxBy(...)</code></td><td><b>poora item</b> (jaise Riya wala student)</td></tr><tr><td><code>Any(...)</code></td><td>koi ek bhi match? (bool)</td></tr><tr><td><code>All(...)</code></td><td>sab match? (bool)</td></tr></table></div>"
+    },
+    {
+     "h": "Sorting + paging",
+     "html": "<pre>var page2 = students\n    .OrderByDescending(s =&gt; s.Marks)\n    .ThenBy(s =&gt; s.Name)                 // marks barabar ho to naam se\n    .Skip((page - 1) * pageSize)\n    .Take(pageSize);</pre><ul><li><code>OrderBy(a).OrderBy(b)</code> likhoge to pehla sort khatam. Doosre ke liye <code>ThenBy</code>.</li><li>Page 3, size 10 = <code>Skip(20).Take(10)</code>.</li></ul>"
+    },
+    {
+     "h": "Projection: naya shape",
+     "html": "<ul><li>Anonymous type: <code>Select(s =&gt; new { s.Name, s.Marks })</code>. Method ke bahar return nahi hota.</li><li>Record me: <code>Select(s =&gt; new StudentDto(s.Name, s.Marks))</code>.</li><li>Dictionary: <code>ToDictionary(s =&gt; s.Name, s =&gt; s.Marks)</code>.</li><li>Print: <code>string.Join(\", \", items.Select(p =&gt; $\"{p.Name} ({p.Price})\"))</code>.</li></ul>"
+    },
+    {
+     "h": "Deferred execution (interview favourite)",
+     "html": "<pre>var list = new List&lt;int&gt; { 1, 2, 3 };\nvar q = list.Where(n =&gt; n &gt; 1);               // abhi chala nahi (recipe)\nvar snap = list.Where(n =&gt; n &gt; 1).ToList();   // abhi chal gaya (khana)\nlist.Add(4);\nConsole.WriteLine(q.Count());     // 3\nConsole.WriteLine(snap.Count);    // 2</pre><p>Query likhne se chalti nahi. Chalti tab hai jab <code>foreach</code>, <code>ToList()</code>, <code>Count()</code> karo. Ek baar ka pakka result chahiye to <code>ToList()</code>.</p>"
+    }
+   ],
+   "cards": [
+    {
+     "id": "w0d4c1",
+     "q": "<code>GroupBy</code> ke baad <code>g.Key</code> kya hota hai?",
+     "a": "Jis value se group bana (jaise \"10A\"). <code>g</code> khud us group ke items hain: <code>g.Count()</code>, <code>g.Sum(...)</code>."
+    },
+    {
+     "id": "w0d4c2",
+     "q": "<code>Max</code> aur <code>MaxBy</code> me farq?",
+     "a": "<code>Max(s =&gt; s.Marks)</code> sirf value deta hai (92). <code>MaxBy(s =&gt; s.Marks)</code> poora item deta hai (Riya wala student)."
+    },
+    {
+     "id": "w0d4c3",
+     "q": "Do cheezon se sort kaise karte hain?",
+     "a": "<code>OrderBy(a).ThenBy(b)</code>. Do baar <code>OrderBy</code> likhne se pehla sort khatam ho jaata hai."
+    },
+    {
+     "id": "w0d4c4",
+     "q": "Paging ka formula?",
+     "a": "<code>Skip((page - 1) * size).Take(size)</code>. Pehle <code>OrderBy</code> zaroor."
+    },
+    {
+     "id": "w0d4c5",
+     "q": "Anonymous type kya hai?",
+     "a": "<code>new { s.Name, s.Marks }</code>: bina class banaye chhota object. Method ke bahar return nahi kar sakte."
+    },
+    {
+     "id": "w0d4c6",
+     "q": "Deferred execution kya hai?",
+     "a": "LINQ query likhne pe nahi chalti. <code>foreach</code> / <code>ToList()</code> / <code>Count()</code> pe chalti hai, aur har baar dobara."
+    },
+    {
+     "id": "w0d4c7",
+     "q": "Deferred se kaise bachte hain?",
+     "a": "Ek baar <code>ToList()</code> karke snapshot le lo."
+    },
+    {
+     "id": "w0d4c8",
+     "q": "SQL ka <code>HAVING</code> LINQ me kaise?",
+     "a": "<code>GroupBy(...)</code> ke baad <code>Where(g =&gt; g.Count() &gt; 2)</code>."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "w0d4q1",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>2</code>",
+      "Exception",
+      "<code>3</code>",
+      "<code>4</code>"
+     ],
+     "ans": 2,
+     "why": "Query <code>Count()</code> pe chali, tab list me 4 bhi tha: 2, 3, 4 = 3 items. Yahi deferred execution hai.",
+     "code": "var list = new List<int> { 1, 2, 3 };\nvar q = list.Where(n => n > 1);\nlist.Add(4);\nConsole.WriteLine(q.Count());"
+    },
+    {
+     "id": "w0d4q2",
+     "q": "Wahi code, par query ke aage <code>.ToList()</code> laga diya (<code>Add</code> se pehle). Ab <code>q.Count</code>?",
+     "opts": [
+      "<code>3</code>",
+      "<code>4</code>",
+      "<code>2</code>",
+      "<code>1</code>"
+     ],
+     "ans": 2,
+     "why": "<code>ToList()</code> ne usi waqt result bana liya (2, 3). Baad me add hua 4 usme nahi hai."
+    },
+    {
+     "id": "w0d4q3",
+     "q": "Page 3 chahiye, page size 10. Sahi code?",
+     "opts": [
+      "<code>.Skip(30).Take(10)</code>",
+      "<code>.Skip(3).Take(10)</code>",
+      "<code>.Take(10).Skip(20)</code>",
+      "<code>.Skip(20).Take(10)</code>"
+     ],
+     "ans": 3,
+     "why": "<code>Skip((page - 1) * size)</code> = (3 - 1) * 10 = 20. Phir 10 lo."
+    },
+    {
+     "id": "w0d4q4",
+     "q": "Sabse zyada marks wale student ka <b>naam</b> chahiye. Kaunsa method?",
+     "opts": [
+      "<code>Max(s =&gt; s.Marks)</code>",
+      "<code>Sum(s =&gt; s.Marks)</code>",
+      "<code>MaxBy(s =&gt; s.Marks)</code>",
+      "<code>OrderBy(s =&gt; s.Marks).First()</code>"
+     ],
+     "ans": 2,
+     "why": "<code>MaxBy</code> poora student deta hai, phir <code>.Name</code>. <code>Max</code> sirf number deta hai."
+    },
+    {
+     "id": "w0d4q5",
+     "q": "Marks se sort (bade se chhota), barabar ho to naam se. Sahi code?",
+     "opts": [
+      "<code>ThenBy(s =&gt; s.Name).OrderByDescending(s =&gt; s.Marks)</code>",
+      "<code>OrderByDescending(s =&gt; s.Marks).ThenBy(s =&gt; s.Name)</code>",
+      "<code>OrderBy(s =&gt; s.Marks + s.Name)</code>",
+      "<code>OrderByDescending(s =&gt; s.Marks).OrderBy(s =&gt; s.Name)</code>"
+     ],
+     "ans": 1,
+     "why": "Doosre sort ke liye <code>ThenBy</code>. Doosra <code>OrderBy</code> pehle wale ko khatam kar deta hai."
+    },
+    {
+     "id": "w0d4q6",
+     "q": "<code>GroupBy(s =&gt; s.Class)</code> ke baad har group <code>g</code> me class ka naam kahan milta hai?",
+     "opts": [
+      "<code>g.First()</code>",
+      "<code>g.Key</code>",
+      "<code>g.Name</code>",
+      "<code>g.Class</code>"
+     ],
+     "ans": 1,
+     "why": "<code>g.Key</code> = jis value se group bana."
+    },
+    {
+     "id": "w0d4q7",
+     "q": "<code>new[] { 1, 2 }.Average()</code> kya dega?",
+     "opts": [
+      "<code>1.5</code>",
+      "<code>2</code>",
+      "<code>1</code>",
+      "<code>3</code>"
+     ],
+     "ans": 0,
+     "why": "<code>Average</code> double lautata hai, int nahi: (1 + 2) / 2 = 1.5."
+    },
+    {
+     "id": "w0d4q8",
+     "q": "<code>new[] { 2, 4, 6 }.All(n =&gt; n % 2 == 0)</code> kya dega?",
+     "opts": [
+      "<code>2, 4, 6</code>",
+      "<code>False</code>",
+      "<code>True</code>",
+      "<code>3</code>"
+     ],
+     "ans": 2,
+     "why": "<code>All</code> = kya <b>sab</b> items shart poori karte hain? Teeno even hain."
+    },
+    {
+     "id": "w0d4q9",
+     "q": "<code>Select(s =&gt; new { s.Name, s.Marks })</code> kya banata hai?",
+     "opts": [
+      "Dictionary",
+      "Anonymous type ke objects",
+      "String",
+      "Tuple"
+     ],
+     "ans": 1,
+     "why": "<code>new { ... }</code> bina class ke chhota object banata hai (anonymous type)."
+    },
+    {
+     "id": "w0d4q10",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>Riya,Aman,Dev</code>",
+      "<code>Aman,Dev,Riya</code>",
+      "<code>Dev,Aman,Riya</code>",
+      "<code>Dev,Riya,Aman</code>"
+     ],
+     "ans": 2,
+     "why": "Pehle length se: Dev (3) sabse pehle. Aman aur Riya dono 4 ke, to <code>ThenBy</code> ne naam se lagaya: Aman, Riya.",
+     "code": "string[] names = [\"Riya\", \"Aman\", \"Dev\"];\nvar r = names.OrderBy(s => s.Length).ThenBy(s => s);\nConsole.WriteLine(string.Join(\",\", r));"
+    }
+   ],
+   "links": [
+    {
+     "t": "LINQ: main page",
+     "u": "https://learn.microsoft.com/dotnet/csharp/linq/",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Grouping data (GroupBy)",
+     "u": "https://learn.microsoft.com/dotnet/csharp/linq/standard-query-operators/grouping-data",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Deferred execution",
+     "u": "https://learn.microsoft.com/dotnet/standard/linq/deferred-execution-lazy-evaluation",
+     "s": "Microsoft Learn"
+    }
+   ]
+  },
+  {
+   "id": "w0d5",
+   "date": "2026-11-21",
+   "label": "21 Nov",
+   "day": "Sat",
+   "title": "Generics, delegates, extension methods",
+   "week": "Week 0",
+   "topics": "generic method / class, constraints, ref, Func, Action, Predicate, extension methods, yield return",
+   "notes": [
+    {
+     "h": "Generics: ek code, har type",
+     "html": "<pre>static T Max&lt;T&gt;(T a, T b) where T : IComparable&lt;T&gt;\n    =&gt; a.CompareTo(b) &gt;= 0 ? a : b;\n\nMax(3, 9);            // 9      (T = int)\nMax(\"Ram\", \"Shyam\");  // Shyam  (T = string)</pre><ul><li><code>T</code> = type ka placeholder, use karte waqt bharta hai. Galat type = <b>build</b> pe error, run pe nahi.</li><li><code>a.CompareTo(b)</code>: negative = a chhota, 0 = barabar, positive = a bada.</li></ul><div class=\"tw\"><table><tr><th>Constraint</th><th>Matlab</th></tr><tr><td><code>where T : class</code></td><td>sirf reference type. <code>Store&lt;int&gt;</code> = error CS0452</td></tr><tr><td><code>where T : struct</code></td><td>sirf value type</td></tr><tr><td><code>where T : IComparable&lt;T&gt;</code></td><td>tabhi <code>CompareTo</code> chalega</td></tr><tr><td><code>where T : new()</code></td><td><code>new T()</code> bana sakte ho</td></tr></table></div>"
+    },
+    {
+     "h": "ref: asli variable bhejo",
+     "html": "<pre>static void AddOne(int x) { x++; }          // copy badli\nstatic void AddOneRef(ref int x) { x++; }   // asli badla\n\nint v = 5;\nAddOne(v);          // v abhi bhi 5\nAddOneRef(ref v);   // v ab 6</pre><p>Call karte waqt bhi <code>ref</code> likhna padta hai, bhoole to error CS1620.</p>"
+    },
+    {
+     "h": "Func, Action, Predicate",
+     "html": "<p>Method ko <b>variable me rakhna</b>.</p><div class=\"tw\"><table><tr><th>Type</th><th>Return</th><th>Example</th></tr><tr><td><code>Func&lt;int, int, int&gt;</code></td><td>aakhri type (yahan int)</td><td><code>(a, b) =&gt; a + b</code></td></tr><tr><td><code>Action&lt;string&gt;</code></td><td>kuch nahi (void)</td><td><code>m =&gt; Console.WriteLine(m)</code></td></tr><tr><td><code>Predicate&lt;int&gt;</code></td><td>hamesha bool</td><td><code>n =&gt; n % 2 == 0</code></td></tr></table></div><pre>Func&lt;int, int, int&gt; add = (a, b) =&gt; a + b;\nvar ops = new Dictionary&lt;string, Func&lt;int, int, int&gt;&gt;\n    { [\"+\"] = add, [\"*\"] = (a, b) =&gt; a * b };\nif (ops.TryGetValue(\"*\", out var op))\n    Console.WriteLine(op(6, 7));   // 42</pre><p><code>add</code> = function khud (rakhna / bhejna). <code>add(5, 3)</code> = chala ke result.</p>"
+    },
+    {
+     "h": "Extension methods",
+     "html": "<pre>static class StrExt\n{\n    public static string Shout(this string s) =&gt; s.ToUpper() + \"!\";\n}\n\"pune\".Shout();   // PUNE!</pre><p>Teen shartein: (1) <b>static class</b>, (2) <b>static method</b>, (3) pehle parameter se pehle <b>this</b>. LINQ ke <code>Where</code>, <code>Select</code> sab aise hi extension methods hain.</p>"
+    },
+    {
+     "h": "yield return",
+     "html": "<pre>static IEnumerable&lt;int&gt; Evens(int max)\n{\n    for (int i = 2; i &lt;= max; i += 2)\n        yield return i;     // ek item do, yahin ruko\n}</pre><p>Poori list ek saath nahi banti. Loop jab agla item maangta hai tabhi method aage chalta hai (deferred, LINQ jaisa).</p>"
+    }
+   ],
+   "cards": [
+    {
+     "id": "w0d5c1",
+     "q": "Generics ka fayda kya hai?",
+     "a": "Ek hi code har type ke saath chalta hai, aur galat type build pe hi pakda jaata hai (run pe nahi)."
+    },
+    {
+     "id": "w0d5c2",
+     "q": "<code>where T : class</code> ka matlab?",
+     "a": "T sirf reference type ho sakta hai (class, record, string). <code>int</code> diya to error CS0452."
+    },
+    {
+     "id": "w0d5c3",
+     "q": "<code>Func&lt;int, int, bool&gt;</code> me kitne input, kya return?",
+     "a": "2 int input, bool return. Func me aakhri type hamesha return type hota hai."
+    },
+    {
+     "id": "w0d5c4",
+     "q": "<code>Func</code> aur <code>Action</code> me farq?",
+     "a": "<code>Func</code> kuch lautata hai. <code>Action</code> kuch nahi lautata (void)."
+    },
+    {
+     "id": "w0d5c5",
+     "q": "<code>add</code> aur <code>add(5, 3)</code> me farq?",
+     "a": "<code>add</code> = function khud (variable / parameter me dena). <code>add(5, 3)</code> = chala ke result (8)."
+    },
+    {
+     "id": "w0d5c6",
+     "q": "Extension method ki 3 shartein?",
+     "a": "Static class, static method, pehle parameter se pehle <code>this</code>."
+    },
+    {
+     "id": "w0d5c7",
+     "q": "<code>ref</code> kya karta hai?",
+     "a": "Method ko asli variable milta hai, copy nahi. Call pe bhi <code>ref</code> likhna padta hai."
+    },
+    {
+     "id": "w0d5c8",
+     "q": "<code>yield return</code> kya karta hai?",
+     "a": "Ek-ek item deta hai aur ruk jaata hai. Poori list pehle se nahi banti (deferred)."
+    },
+    {
+     "id": "w0d5c9",
+     "q": "<code>a.CompareTo(b)</code> negative aaya. Matlab?",
+     "a": "<code>a</code> chhota hai <code>b</code> se. 0 = barabar, positive = <code>a</code> bada."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "w0d5q1",
+     "q": "<code>Func&lt;int, int, bool&gt;</code> kaisa function hai?",
+     "opts": [
+      "1 int leta hai, int aur bool lautata hai",
+      "2 int leta hai, bool lautata hai",
+      "bool leta hai, 2 int lautata hai",
+      "3 parameter leta hai, kuch nahi lautata"
+     ],
+     "ans": 1,
+     "why": "Func me aakhri type return type hota hai, baaki sab input."
+    },
+    {
+     "id": "w0d5q2",
+     "q": "<code>Action&lt;string&gt;</code> kya lautata hai?",
+     "opts": [
+      "Kuch nahi (void)",
+      "string",
+      "bool",
+      "Task"
+     ],
+     "ans": 0,
+     "why": "<code>Action</code> sirf kaam karta hai (jaise print). Lautana ho to <code>Func</code>."
+    },
+    {
+     "id": "w0d5q3",
+     "q": "<code>class Store&lt;T&gt; where T : class { }</code> hai. <code>new Store&lt;int&gt;()</code> likha. Kya hoga?",
+     "opts": [
+      "Warning aayegi",
+      "Run pe exception",
+      "Chalega",
+      "Build error CS0452"
+     ],
+     "ans": 3,
+     "why": "<code>int</code> value type hai, aur shart reference type ki hai."
+    },
+    {
+     "id": "w0d5q4",
+     "q": "Extension method ke liye kya zaroori NAHI hai?",
+     "opts": [
+      "Class ka static hona",
+      "Class ka generic hona",
+      "Method ka static hona",
+      "Pehle parameter pe <code>this</code>"
+     ],
+     "ans": 1,
+     "why": "Teen shartein: static class, static method, <code>this</code>. Generic class me to extension method ban hi nahi sakta."
+    },
+    {
+     "id": "w0d5q5",
+     "q": "Output kya aayega?",
+     "opts": [
+      "<code>6 6</code>",
+      "<code>6 7</code>",
+      "<code>5 5</code>",
+      "<code>5 6</code>"
+     ],
+     "ans": 3,
+     "why": "Bina <code>ref</code> ke method ko copy mili, to <code>v</code> nahi badla (5). <code>ref</code> ke saath asli variable badla (6).",
+     "code": "static void AddOne(int x) { x++; }\nstatic void AddOneRef(ref int x) { x++; }\n\nint v = 5;\nAddOne(v);\nConsole.Write(v + \" \");\nAddOneRef(ref v);\nConsole.WriteLine(v);"
+    },
+    {
+     "id": "w0d5q6",
+     "q": "<code>ops</code> ek <code>Dictionary&lt;string, Func&lt;int, int, int&gt;&gt;</code> hai. <code>[\"+\"] = add</code> me <code>add</code> ke aage bracket kyun nahi?",
+     "opts": [
+      "Dictionary me bracket allowed nahi",
+      "<code>add</code> ek string hai",
+      "Function ko rakh rahe hain, chala nahi rahe",
+      "Galti hai, <code>add()</code> hona chahiye"
+     ],
+     "ans": 2,
+     "why": "<code>add</code> = function khud. <code>add(2, 3)</code> likhte to result (5) rakhne ki koshish hoti, jo galat type hai."
+    },
+    {
+     "id": "w0d5q7",
+     "q": "<code>ops.TryGetValue(\"%\", out var f)</code> aur <code>\"%\"</code> dictionary me nahi hai. Kya hoga?",
+     "opts": [
+      "KeyNotFoundException",
+      "<code>f</code> me default function aa jaayega aur chalega",
+      "<code>false</code> milega, crash nahi",
+      "Build error"
+     ],
+     "ans": 2,
+     "why": "<code>TryGetValue</code> kabhi crash nahi karta. <code>ops[\"%\"]</code> likhte to crash hota."
+    },
+    {
+     "id": "w0d5q8",
+     "q": "<code>\"Ram\".CompareTo(\"Shyam\")</code> kaisa number dega?",
+     "opts": [
+      "Negative",
+      "Exception",
+      "0",
+      "Positive"
+     ],
+     "ans": 0,
+     "why": "String dictionary order me compare hoti hai: R, S se pehle aata hai, to \"Ram\" chhota = negative."
+    },
+    {
+     "id": "w0d5q9",
+     "q": "<code>Evens(7).Take(2)</code> kya dega? (<code>Evens</code> upar notes wala, <code>yield return</code> se)",
+     "opts": [
+      "<code>2, 4</code>",
+      "<code>2, 4, 6</code>",
+      "<code>4, 6</code>",
+      "<code>7, 7</code>"
+     ],
+     "ans": 0,
+     "why": "<code>Take(2)</code> ne sirf 2 item maange. Method 6 tak pahuncha hi nahi."
+    },
+    {
+     "id": "w0d5q10",
+     "q": "<code>\"pune\".Shout()</code> asal me compiler ke liye kya hai?",
+     "opts": [
+      "Ek lambda",
+      "string class ka naya method",
+      "<code>StrExt.Shout(\"pune\")</code>",
+      "Ek property"
+     ],
+     "ans": 2,
+     "why": "Extension method sirf likhne ki suvidha hai. Andar se wo static method call hi hai."
+    }
+   ],
+   "links": [
+    {
+     "t": "Generics",
+     "u": "https://learn.microsoft.com/dotnet/csharp/fundamentals/types/generics",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Delegates (Func, Action)",
+     "u": "https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Lambda expressions",
+     "u": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Extension methods",
+     "u": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/extension-methods",
+     "s": "Microsoft Learn"
+    }
+   ]
+  },
+  {
+   "id": "w0d6",
+   "date": "2026-11-22",
+   "label": "22 Nov",
+   "day": "Sun",
+   "title": "async / await + JSON",
+   "week": "Week 0",
+   "topics": "await, Task, Task<T>, Task.Delay, Task.WhenAll, async errors, Serialize, Deserialize",
+   "notes": [
+    {
+     "h": "await ka matlab",
+     "html": "<p><b>Chai example:</b> chai chadha di (kaam shuru), ubalne tak newspaper padh liya (thread free), ubal gayi to wapas chai pe.</p><pre>Console.WriteLine(\"1\");\nvar t = WorkAsync();       // shuru hua, pehle await tak chala\nConsole.WriteLine(\"2\");\nawait t;                   // ab poora hone ka intezaar\nConsole.WriteLine(\"4\");\n\nstatic async Task WorkAsync()\n{\n    Console.WriteLine(\"A\");\n    await Task.Delay(100);\n    Console.WriteLine(\"B\");\n}\n// Output: 1, A, 2, B, 4</pre><p><code>await</code> thread ko <b>rokta nahi</b>. Wo kehta hai: \"jab ye kaam ho jaaye tab yahan se aage chalna\".</p>"
+    },
+    {
+     "h": "Task, Delay, WhenAll",
+     "html": "<div class=\"tw\"><table><tr><th>Cheez</th><th>Matlab</th></tr><tr><td><code>Task</code></td><td>async ka void: kuch nahi lautata</td></tr><tr><td><code>Task&lt;string&gt;</code></td><td><code>await</code> karne pe string milegi</td></tr><tr><td><code>Task.Delay(1000)</code></td><td>1 sec ruko, thread <b>free</b></td></tr><tr><td><code>Thread.Sleep(1000)</code></td><td>1 sec ruko, thread <b>atka</b> hua (async me mat use karo)</td></tr><tr><td><code>Task.WhenAll(a, b, c)</code></td><td>sab saath chalao, sabka intezaar</td></tr></table></div><p>3 kaam, har ek 2 sec: ek ke baad ek <code>await</code> = 6 sec. <code>WhenAll</code> = ~2 sec.</p>"
+    },
+    {
+     "h": "Async ki galtiyan",
+     "html": "<ul><li><code>await</code> bhool gaye: result nahi, <code>Task</code> milta hai (warning CS4014).</li><li><code>async void</code> mat likho: uska exception pakad nahi sakte. <code>async Task</code> likho.</li><li><code>.Result</code> / <code>.Wait()</code> thread ko rok dete hain, deadlock ho sakta hai. Hamesha <code>await</code>.</li><li>Exception <code>await</code> wali line pe bahar aata hai, isliye wahi line <code>try / catch</code> me rakho.</li></ul>"
+    },
+    {
+     "h": "JSON: object se text, text se object",
+     "html": "<pre>var opt = new JsonSerializerOptions\n{\n    WriteIndented = true,\n    PropertyNamingPolicy = JsonNamingPolicy.CamelCase\n};\nstring json = JsonSerializer.Serialize(list, opt);     // object -&gt; text\nawait File.WriteAllTextAsync(\"data.json\", json);\n\nstring text = await File.ReadAllTextAsync(\"data.json\");\nvar back = JsonSerializer.Deserialize&lt;List&lt;Expense&gt;&gt;(text, opt) ?? [];</pre><ul><li><b>Serialize</b> = object se JSON text. <b>Deserialize</b> = JSON text se object.</li><li>File camelCase (<code>\"name\"</code>) hai aur padhte waqt options nahi diye = properties null / 0. Likhte aur padhte waqt <b>same options</b> do.</li></ul>"
+    }
+   ],
+   "cards": [
+    {
+     "id": "w0d6c1",
+     "q": "<code>await</code> kya karta hai? Thread block hota hai?",
+     "a": "Kaam poora hone tak method ko wahin rokta hai, par thread free rehta hai. Block nahi hota."
+    },
+    {
+     "id": "w0d6c2",
+     "q": "<code>Task</code> aur <code>Task&lt;T&gt;</code> me farq?",
+     "a": "<code>Task</code> kuch nahi lautata (async ka void). <code>Task&lt;string&gt;</code> ko <code>await</code> karne pe string milti hai."
+    },
+    {
+     "id": "w0d6c3",
+     "q": "<code>Task.Delay</code> aur <code>Thread.Sleep</code> me farq?",
+     "a": "<code>Delay</code> thread ko free rakhta hai. <code>Sleep</code> thread ko rok deta hai. Async me hamesha <code>Delay</code>."
+    },
+    {
+     "id": "w0d6c4",
+     "q": "3 kaam, har ek 2 sec. Ek ke baad ek aur <code>WhenAll</code> se kitna time?",
+     "a": "Ek ke baad ek: 6 sec. <code>WhenAll</code>: ~2 sec, kyunki sab saath chalte hain."
+    },
+    {
+     "id": "w0d6c5",
+     "q": "<code>async void</code> kyun avoid karte hain?",
+     "a": "Uska exception pakad nahi sakte aur use <code>await</code> nahi kar sakte. <code>async Task</code> likho."
+    },
+    {
+     "id": "w0d6c6",
+     "q": "<code>await</code> likhna bhool gaye to?",
+     "a": "Result ki jagah <code>Task</code> milta hai, aur warning CS4014 aati hai."
+    },
+    {
+     "id": "w0d6c7",
+     "q": "Serialize aur Deserialize kya hain?",
+     "a": "Serialize: object se JSON text. Deserialize: JSON text se object."
+    },
+    {
+     "id": "w0d6c8",
+     "q": "camelCase JSON padhi aur properties null aayi. Kyun?",
+     "a": "System.Text.Json default me naam ka case dekhta hai (<code>name</code> vs <code>Name</code>). Padhte waqt bhi same options do."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "w0d6q1",
+     "q": "Output ka order kya hoga?",
+     "opts": [
+      "<code>1 A B 2 4</code>",
+      "<code>1 A 2 B 4</code>",
+      "<code>1 2 4 A B</code>",
+      "<code>1 2 A B 4</code>"
+     ],
+     "ans": 1,
+     "why": "Async method pehle <code>await</code> tak turant chalta hai (A). Phir control wapas aata hai (2). <code>await t</code> pe baaki poora hota hai (B), phir 4.",
+     "code": "Console.WriteLine(\"1\");\nvar t = WorkAsync();\nConsole.WriteLine(\"2\");\nawait t;\nConsole.WriteLine(\"4\");\n\nstatic async Task WorkAsync()\n{\n    Console.WriteLine(\"A\");\n    await Task.Delay(100);\n    Console.WriteLine(\"B\");\n}"
+    },
+    {
+     "id": "w0d6q2",
+     "q": "<code>await</code> karne pe thread ka kya hota hai?",
+     "opts": [
+      "Thread free rehta hai, doosra kaam kar sakta hai",
+      "Program ruk jaata hai",
+      "Thread wahin atka rehta hai",
+      "Naya thread hamesha banta hai"
+     ],
+     "ans": 0,
+     "why": "Yahi async ka fayda hai: intezaar ke dauraan thread free."
+    },
+    {
+     "id": "w0d6q3",
+     "q": "<code>static async Task&lt;string&gt; GetNameAsync()</code> ko <code>await</code> karne pe kya milega?",
+     "opts": [
+      "<code>Task</code>",
+      "Kuch nahi",
+      "<code>Task&lt;string&gt;</code>",
+      "<code>string</code>"
+     ],
+     "ans": 3,
+     "why": "<code>await</code> Task ko khol ke andar ki value deta hai."
+    },
+    {
+     "id": "w0d6q4",
+     "q": "3 kaam, har ek 2 sec ka. <code>await Task.WhenAll(a, b, c)</code> me kitna time?",
+     "opts": [
+      "~2 sec",
+      "~3 sec",
+      "0 sec",
+      "~6 sec"
+     ],
+     "ans": 0,
+     "why": "Teeno saath chalte hain, to sabse lambe wale jitna time lagta hai."
+    },
+    {
+     "id": "w0d6q5",
+     "q": "Async method me rukne ke liye kya use karna chahiye?",
+     "opts": [
+      "<code>while</code> loop",
+      "<code>Thread.Sleep(1000)</code>",
+      "<code>await Task.Delay(1000)</code>",
+      "<code>Task.Delay(1000)</code> bina await"
+     ],
+     "ans": 2,
+     "why": "<code>Task.Delay</code> thread free rakhta hai. Bina <code>await</code> ke wo rukega hi nahi."
+    },
+    {
+     "id": "w0d6q6",
+     "q": "<code>async void</code> method me kya dikkat hai?",
+     "opts": [
+      "Wo compile nahi hota",
+      "Usme await nahi likh sakte",
+      "Wo hamesha dheere chalta hai",
+      "Uska exception pakad nahi sakte, await bhi nahi kar sakte"
+     ],
+     "ans": 3,
+     "why": "Isliye <code>async Task</code> likho. <code>async void</code> sirf UI event handlers ke liye hai."
+    },
+    {
+     "id": "w0d6q7",
+     "q": "<code>var x = GetNameAsync();</code> (await bhool gaye). <code>x</code> me kya hai?",
+     "opts": [
+      "Build error",
+      "<code>null</code>",
+      "<code>string</code>",
+      "<code>Task&lt;string&gt;</code>"
+     ],
+     "ans": 3,
+     "why": "Bina <code>await</code> ke Task milta hai, andar ki value nahi."
+    },
+    {
+     "id": "w0d6q8",
+     "q": "\"Serialize\" ka matlab?",
+     "opts": [
+      "File ko delete karna",
+      "JSON text se object banana",
+      "List ko sort karna",
+      "Object se JSON text banana"
+     ],
+     "ans": 3,
+     "why": "Serialize: object se text. Deserialize: text se object."
+    },
+    {
+     "id": "w0d6q9",
+     "q": "JSON <code>{\"n\":\"R\",\"a\":30}</code> ko <code>record P(string N, int A)</code> me <b>bina options</b> ke Deserialize kiya. <code>N</code> aur <code>A</code>?",
+     "opts": [
+      "<code>N</code> null, <code>A</code> 0",
+      "<code>N</code> = R, <code>A</code> = 30",
+      "Exception aayega",
+      "Build error"
+     ],
+     "ans": 0,
+     "why": "Default me naam ka case match hona chahiye (<code>n</code> aur <code>N</code> alag). Match nahi hua to default value."
+    },
+    {
+     "id": "w0d6q10",
+     "q": "Async method ke andar exception aaya. Wo kahan pakda jaayega?",
+     "opts": [
+      "Kahin nahi, program hamesha crash",
+      "Sirf <code>Main</code> me",
+      "<code>await</code> wali line ke <code>try / catch</code> me",
+      "Method call wali line pe (bina await)"
+     ],
+     "ans": 2,
+     "why": "Exception Task me rakha jaata hai aur <code>await</code> karne pe bahar aata hai."
+    }
+   ],
+   "links": [
+    {
+     "t": "Async programming (overview)",
+     "u": "https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "Async scenarios (examples)",
+     "u": "https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/async-scenarios",
+     "s": "Microsoft Learn"
+    },
+    {
+     "t": "System.Text.Json: how to",
+     "u": "https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/how-to",
+     "s": "Microsoft Learn"
+    }
+   ]
+  }
+ ]
+}
